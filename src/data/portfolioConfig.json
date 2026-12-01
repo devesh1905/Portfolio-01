@@ -346,16 +346,20 @@
         "Local or hosted AI",
         "Safety-tiered tools"
       ],
-      "image": "/projects/jarvis.webp",
-      "imageAlt": "Jarvis laptop control panel showing prioritized tasks and reminders",
+      "image": "/projects/jarvis-cover.webp",
+      "imageAlt": "Blue glass-drop Jarvis cover with its local-first voice assistant description",
       "gallery": [
         {
-          "src": "/projects/jarvis-2.webp",
-          "caption": "The approvals panel makes consequential actions wait for the user's confirmation."
+          "src": "/projects/jarvis-phone-home.webp",
+          "caption": "The Android companion connects to the laptop and offers voice, text, and quick actions."
         },
         {
-          "src": "/projects/jarvis-3.webp",
-          "caption": "The Android companion shows an active conversation and the always-visible stop control."
+          "src": "/projects/jarvis-desktop-popup.webp",
+          "caption": "The desktop popup surfaces Jarvis's current response and an always-visible stop control."
+        },
+        {
+          "src": "/projects/jarvis-privacy.webp",
+          "caption": "Privacy settings explain what stays on-device and when optional cloud help can be used."
         }
       ]
     },
@@ -389,9 +393,13 @@
         "Local speech pipeline",
         "Chrome side panel"
       ],
-      "image": "/projects/tarjuman-live.jpg",
-      "imageAlt": "Tarjuman Live showing Arabic and English call captions with speaker labels",
+      "image": "/projects/tarjuman-live-cover.webp",
+      "imageAlt": "Tarjuman Live logo above its Arabic-English live interpreter title",
       "gallery": [
+        {
+          "src": "/projects/tarjuman-live.jpg",
+          "caption": "Live Arabic and English call captions with speaker labels."
+        },
         {
           "src": "/projects/tarjuman-live-2.jpg",
           "caption": "Download a bilingual transcript or export English and Arabic subtitles."
