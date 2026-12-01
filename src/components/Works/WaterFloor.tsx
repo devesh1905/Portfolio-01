@@ -165,9 +165,8 @@ export type WaterControls = {
   pointer: { current: THREE.Vector2 | null };
   // Arc speed of the strip, for a faint wake along the front of the cards.
   speed: { current: number };
-  // Called to drop gold into the pool: once when the gallery comes into view, and on clicks.
+  // Called when the user clicks the water.
   dropAt: { current: ((x: number, z: number) => void) | null };
-  pour: { current: (() => void) | null };
 };
 
 class Ripples {
@@ -287,14 +286,8 @@ export default function WaterFloor({
       drops.push({ x, y: height, z, vx: 0, vy: 0, vz: 0, size: 0.13 + Math.random() * 0.06, delay, crown: false });
     };
     controls.dropAt.current = (x, z) => spawn(x, z, y + 2.6, 0);
-    controls.pour.current = () => {
-      for (let i = 0; i < 6; i++) {
-        spawn(-2.6 + i * 1.05 + (Math.random() - 0.5) * 0.4, -2.4 - Math.random() * 1.6, y + 2.8 + Math.random(), i * 0.16);
-      }
-    };
     return () => {
       controls.dropAt.current = null;
-      controls.pour.current = null;
     };
   }, [controls, drops, y]);
 

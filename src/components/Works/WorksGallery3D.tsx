@@ -492,7 +492,7 @@ export default function WorksGallery3D({
     pickRef: { current: null },
     rectRef: { current: null },
     hidden: { current: null },
-    water: { pointer: { current: null }, speed: { current: 0 }, dropAt: { current: null }, pour: { current: null } },
+    water: { pointer: { current: null }, speed: { current: 0 }, dropAt: { current: null } },
     orb: { current: { x: 0, y: 0, vx: 0, vy: 0, visible: false, mode: "drag" } },
   }).current;
   shared.hidden.current = openId;
@@ -567,24 +567,6 @@ export default function WorksGallery3D({
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [shared]);
-
-  // The first time the gallery comes into view, gold pours into the pool.
-  const poured = useRef(false);
-  useEffect(() => {
-    if (!inView || poured.current) return;
-    let tries = 0;
-    const id = setInterval(() => {
-      const pour = shared.water.pour.current;
-      if (pour || ++tries > 20) {
-        clearInterval(id);
-        if (pour) {
-          poured.current = true;
-          pour();
-        }
-      }
-    }, 150);
-    return () => clearInterval(id);
-  }, [inView, shared]);
 
   const goTo = useCallback(
     (i: number) => {
