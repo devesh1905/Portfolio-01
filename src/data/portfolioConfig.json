@@ -316,6 +316,91 @@
       ],
       "image": "/projects/client-pricing.webp",
       "imageAlt": "Cover for the multi-currency price-comparison platform"
+    },
+    {
+      "id": "jarvis",
+      "title": "Jarvis",
+      "subtitle": "Local-First Voice Assistant for PC and Android",
+      "description": "A work-in-progress personal assistant for Windows and Android that can listen, talk, remember preferences, move files between devices and help with everyday tasks. Its safety layer assigns fixed risk levels to tools, asks before consequential actions and keeps an always-available stop switch. Choose a private local Qwen3.5 model, a server you control or an optional hosted AI provider.",
+      "status": "In progress",
+      "badge": "Local-first assistant in progress",
+      "techStack": [
+        "Python",
+        "Tauri",
+        "React",
+        "Kotlin / Compose",
+        "llama.cpp",
+        "Qwen3.5",
+        "sherpa-onnx",
+        "Tailscale"
+      ],
+      "features": [
+        "Wake-word and push-to-talk voice, speech recognition, text-to-speech and speaker verification",
+        "Local Qwen3.5 0.8B or 4B models on CPU/GPU, with optional hosted or self-hosted AI and failover",
+        "Android companion for conversations, action approvals, notifications and laptop-phone file sharing",
+        "On-device memory, reminders, timers, tasks and scored alerts, with optional Gmail and Google Workspace tools",
+        "Risk-tiered tool permissions, confirmation for consequential actions and a global kill switch"
+      ],
+      "stats": [
+        "Windows + Android",
+        "Local or hosted AI",
+        "Safety-tiered tools"
+      ],
+      "image": "/projects/jarvis.webp",
+      "imageAlt": "Jarvis laptop control panel showing prioritized tasks and reminders",
+      "gallery": [
+        {
+          "src": "/projects/jarvis-2.webp",
+          "caption": "The approvals panel makes consequential actions wait for the user's confirmation."
+        },
+        {
+          "src": "/projects/jarvis-3.webp",
+          "caption": "The Android companion shows an active conversation and the always-visible stop control."
+        }
+      ]
+    },
+    {
+      "id": "tarjuman-live",
+      "title": "Tarjuman Live",
+      "subtitle": "Local Arabic-English Live Interpreter",
+      "description": "A local-first Chrome side panel that turns speech in calls into live Arabic-English captions. Audio is processed by a speech server on the same PC: streaming recognition and translation appear quickly, then more accurate transcription and optional AI clean-up refine each line.",
+      "status": "Active",
+      "badge": "Bilingual speech tools",
+      "techStack": [
+        "Chrome Extension",
+        "JavaScript",
+        "Python",
+        "WebSockets",
+        "FastConformer",
+        "faster-whisper",
+        "NLLB-200",
+        "Qwen3.5",
+        "Silero VAD"
+      ],
+      "features": [
+        "Arabic-to-English and English-to-Arabic live captions with automatic language detection",
+        "FastConformer streaming recognition, faster-whisper accurate transcripts and NLLB-200 translation",
+        "Optional Qwen3.5 clean-up, Silero voice activity detection and TitaNet speaker labels",
+        "Pause and resume, pop-out captions, searchable session history and TXT, Markdown, SRT or JSON exports",
+        "Optional local call recording with captions and recovery when the speech server temporarily disconnects"
+      ],
+      "stats": [
+        "Arabic + English",
+        "Local speech pipeline",
+        "Chrome side panel"
+      ],
+      "image": "/projects/tarjuman-live.jpg",
+      "imageAlt": "Tarjuman Live showing Arabic and English call captions with speaker labels",
+      "gallery": [
+        {
+          "src": "/projects/tarjuman-live-2.jpg",
+          "caption": "Download a bilingual transcript or export English and Arabic subtitles."
+        },
+        {
+          "src": "/projects/tarjuman-live-3.jpg",
+          "caption": "Choose caption speed, language display, text size, theme and audio input."
+        }
+      ]
     }
   ],
   "achievements": [

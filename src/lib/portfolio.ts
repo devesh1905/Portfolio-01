@@ -28,7 +28,9 @@ const projects = data.projects as Project[];
 
 // Gallery order: strongest work first, client covers spread out between the rest.
 const WORK_ORDER = [
+  "jarvis",
   "blackonyx",
+  "tarjuman-live",
   "floodline",
   "codeguard",
   "audiolens",
