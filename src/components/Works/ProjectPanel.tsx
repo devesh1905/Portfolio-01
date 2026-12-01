@@ -144,7 +144,7 @@ export default function ProjectPanel({
     if (origin && target && project.image && hero.current) {
       const heroEl = hero.current;
       heroEl.style.visibility = "hidden";
-      const { img, animation } = fly(project.image, origin, target, 750);
+      const { img, animation } = fly(project.detailImage ?? project.image, origin, target, 750);
       animation.onfinish = () => {
         heroEl.style.visibility = "";
         img.remove();
@@ -183,7 +183,7 @@ export default function ProjectPanel({
       hero.current.style.visibility = "hidden";
       // Back to the card: the copy is laid out at hero size (stays sharp) and the
       // origin-to-hero flight is played in reverse.
-      const { animation } = fly(project.image, origin, from, 600);
+      const { animation } = fly(project.detailImage ?? project.image, origin, from, 600);
       animation.effect?.updateTiming({ direction: "reverse" });
       backdrop.current?.animate([{ opacity: 1 }, { opacity: 0 }], {
         duration: 450,

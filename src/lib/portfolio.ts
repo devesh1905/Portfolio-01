@@ -12,6 +12,7 @@ export type Project = {
   githubUrl: string;
   stats?: string[];
   image?: string;
+  detailImage?: string;
   imageAlt?: string;
   // Extra screens shown on the project page, under the description.
   gallery?: { src: string; caption: string }[];

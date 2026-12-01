@@ -321,7 +321,7 @@
       "id": "jarvis",
       "title": "Jarvis",
       "subtitle": "Local-First Voice Assistant for PC and Android",
-      "description": "A work-in-progress personal assistant for Windows and Android that can listen, talk, remember preferences, move files between devices and help with everyday tasks. Its safety layer assigns fixed risk levels to tools, asks before consequential actions and keeps an always-available stop switch. Choose a private local Qwen3.5 model, a server you control or an optional hosted AI provider.",
+      "description": "Jarvis is a work-in-progress, local-first personal assistant for Windows and Android. Use wake-word or push-to-talk voice, speech recognition and natural spoken replies; ask it to remember preferences, set reminders, timers and tasks, surface scored alerts, or share files between laptop and phone. It can run Qwen3.5 0.8B or 4B locally through llama.cpp, connect to a self-hosted or hosted AI provider with failover, and optionally use Gmail or Google Workspace tools. The Android companion supports conversations, notifications and action approvals. Every tool has a fixed risk tier, consequential actions require confirmation, and a global stop switch can interrupt activity.",
       "status": "In progress",
       "badge": "Local-first assistant in progress",
       "techStack": [
@@ -347,7 +347,8 @@
         "Safety-tiered tools"
       ],
       "image": "/projects/jarvis-cover.webp",
-      "imageAlt": "Blue glass-drop Jarvis cover with its local-first voice assistant description",
+      "detailImage": "/projects/jarvis-cover-portrait.webp",
+      "imageAlt": "Orange concentric arc-reactor design for Jarvis, with its local-first assistant description",
       "gallery": [
         {
           "src": "/projects/jarvis-phone-home.webp",
