@@ -36,11 +36,13 @@
       "gallery": [
         {
           "src": "/projects/etherwave.webp",
-          "caption": "Before and after connecting: one click starts a lossless stream of the PC's audio."
+          "caption": "Before and after connecting: one click starts a lossless stream of the PC's audio.",
+          "width": 1200
         },
         {
           "src": "/projects/etherwave-2.webp",
-          "caption": "The stream monitor during a desktop test: live waveform, stereo meters and stream figures."
+          "caption": "The stream monitor during a desktop test: live waveform, stereo meters and stream figures.",
+          "width": 1200
         }
       ],
       "theme": {
@@ -236,15 +238,18 @@
       "gallery": [
         {
           "src": "/projects/floodline.webp",
-          "caption": "Ward-level flood risk across Chennai, with risk counts and a rainfall scenario (synthetic demo data)."
+          "caption": "Ward-level flood risk across Chennai, with risk counts and a rainfall scenario (synthetic demo data).",
+          "width": 1200
         },
         {
           "src": "/projects/floodline-2.webp",
-          "caption": "The alert planner: the evidence behind an alert, the drafted message and an evacuation route, shown here on simulated rainfall."
+          "caption": "The alert planner: the evidence behind an alert, the drafted message and an evacuation route, shown here on simulated rainfall.",
+          "width": 1200
         },
         {
           "src": "/projects/floodline-3.webp",
-          "caption": "Wards to prioritise in the next six hours, each with its risk level, recommended action and flood history."
+          "caption": "Wards to prioritise in the next six hours, each with its risk level, recommended action and flood history.",
+          "width": 1200
         }
       ],
       "theme": {
@@ -282,7 +287,7 @@
       "gallery": [
         {
           "src": "/projects/codeguard.webp",
-          "caption": "Scan results: an integrity score, a hardcoded-secret finding with its explanation, and a suggested fix."
+          "caption": "Scan results: an integrity score, a hardcoded-secret finding with its explanation, and a suggested fix (demo scan, replayed for these screenshots)."
         },
         {
           "src": "/projects/codeguard-2.webp",
@@ -529,11 +534,13 @@
       "gallery": [
         {
           "src": "/projects/jarvis.webp",
-          "caption": "On the laptop, Jarvis asks before sending an email, with the task board open (demo data)."
+          "caption": "On the laptop, Jarvis asks before sending an email, with the task board open (demo data).",
+          "width": 1200
         },
         {
           "src": "/projects/jarvis-2.webp",
-          "caption": "The Android app: an approval request, the task board and file sharing (demo data)."
+          "caption": "The Android app: an approval request, the task board and file sharing (demo data).",
+          "width": 1200
         }
       ],
       "theme": {
@@ -766,15 +773,18 @@
       "gallery": [
         {
           "src": "/projects/tarjuman-live.jpg",
-          "caption": "Live Arabic and English call captions with speaker labels."
+          "caption": "Live Arabic and English call captions with speaker labels.",
+          "width": 550
         },
         {
           "src": "/projects/tarjuman-live-2.jpg",
-          "caption": "Download a bilingual transcript or export English and Arabic subtitles."
+          "caption": "Download a bilingual transcript or export English and Arabic subtitles.",
+          "width": 550
         },
         {
           "src": "/projects/tarjuman-live-3.jpg",
-          "caption": "Choose caption speed, language display, text size, theme and audio input."
+          "caption": "Choose caption speed, language display, text size, theme and audio input.",
+          "width": 550
         }
       ],
       "theme": {
@@ -911,6 +921,17 @@
         {
           "name": "WebSockets",
           "project": "EtherWave"
+        }
+      ]
+    },
+    {
+      "name": "AI tools",
+      "items": [
+        {
+          "name": "Claude Code"
+        },
+        {
+          "name": "Antigravity"
         },
         {
           "name": "Gemini API",

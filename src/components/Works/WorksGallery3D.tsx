@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import type { Project } from "@/lib/portfolio";
+import { groups, type Group, type Project } from "@/lib/portfolio";
 import WaterFloor, { REFLECTION_LAYER, type WaterControls } from "./WaterFloor";
 import GlassOrb, { type OrbState } from "./GlassOrb";
 
@@ -35,11 +35,13 @@ const vertexShader = /* glsl */ `
   uniform float uR;
   uniform float uHover;
   uniform float uMirror; // 1 for the copy reflected in the floor
+  uniform float uSink; // 0 standing, 1 fully under the water
   uniform float uField[${FIELD}];
   uniform vec4 uCursor; // angle, y, strength, unused
   varying vec2 vUv;
   varying float vAngle;
   varying float vShade;
+  varying float vHeight; // above the water, before mirroring
 
   float field(float a) {
     float x = clamp((a + ${A_MAX.toFixed(2)}) / ${(2 * A_MAX).toFixed(2)}, 0.0, 1.0) * ${(FIELD - 1).toFixed(1)};
@@ -70,6 +72,8 @@ const vertexShader = /* glsl */ `
     float dent = uCursor.z * exp(-(dx * dx + dy * dy) / 0.55) * 0.42;
 
     p += inward * (push + uHover * 0.12 - pinch - dent);
+    p.y -= uSink * ${(H + 0.75).toFixed(3)};
+    vHeight = p.y - (${FLOOR_Y.toFixed(3)});
     if (uMirror > 0.5) p.y = ${(2 * FLOOR_Y).toFixed(3)} - p.y;
     vAngle = uS / uR;
     // Faces turned towards the light read brighter; dents and troughs read darker.
@@ -92,12 +96,14 @@ const fragmentShader = /* glsl */ `
   varying vec2 vUv;
   varying float vAngle;
   varying float vShade;
+  varying float vHeight;
   float roundedBox(vec2 p, vec2 b, float r) {
     vec2 q = abs(p) - b + r;
     return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
   }
   float sdf(vec2 p) { return roundedBox(p, uSize * 0.5, 0.09); }
   void main() {
+    if (vHeight < 0.0) discard; // under the water
     vec2 local = (vUv - 0.5) * uSize;
     float d = sdf(local);
     float edge = fwidth(d);
@@ -164,6 +170,14 @@ function coverTexture(project: Project) {
   return tex;
 }
 
+// The strip closes into a loop, so the first card has a neighbour on its left too. Gives a
+// card's place on the arc, relative to the middle, by the shorter way round.
+const place = (index: number, pos: number, count: number) => {
+  const loop = Math.max(count, 4) * SPACING;
+  const s = index * SPACING - pos;
+  return s - loop * Math.round(s / loop);
+};
+
 type Hit = { angle: number; y: number };
 
 type Shared = {
@@ -175,6 +189,10 @@ type Shared = {
   rectRef: { current: ((index: number) => DOMRect | null) | null };
   // Card currently shown in the detail page; it is hidden here while its image is "away".
   hidden: { current: string | null };
+  // True while one group goes under and the next is about to come up.
+  sunk: { current: boolean };
+  // Set to move the strip to its target at once, while nobody can see it.
+  jump: { current: boolean };
   water: WaterControls;
   orb: { current: OrbState };
 };
@@ -216,6 +234,7 @@ function Card({
           uR: { value: R },
           uHover: { value: 0 },
           uMirror: { value: 0 },
+          uSink: { value: 1 },
           uAlpha: { value: 1 },
           uFocus: { value: 0 },
           uSize: { value: new THREE.Vector2(W, H) },
@@ -240,8 +259,8 @@ function Card({
     [material]
   );
 
-  // Cards stay invisible until their screenshot (or, failing that, the cover) is ready,
-  // then fade in one after another.
+  // Cards wait under the water until their cover (or the typographic one) is ready, then rise
+  // one after another.
   const loaded = useRef(false);
   useEffect(() => {
     if (!project.image) {
@@ -254,7 +273,7 @@ function Card({
       (tex) => {
         if (cancelled) return tex.dispose();
         tex.colorSpace = THREE.SRGBColorSpace;
-        tex.anisotropy = 4;
+        tex.anisotropy = 16; // clamped to what the GPU supports; keeps the angled cards crisp
         material.uniforms.uTex.value.dispose();
         material.uniforms.uTex.value = tex;
         loaded.current = true;
@@ -280,13 +299,20 @@ function Card({
   );
 
   const hover = useRef({ x: 0, v: 0 });
-  const appear = useRef({ t: -index * 0.08 }); // seconds since ready, minus a stagger
+  const sink = useRef({ x: 1, v: 0 });
+  const wait = useRef(index * 0.09); // stagger, nearest cards first
   useFrame((_, dt) => {
     spring(hover.current, shared.hovered.current === index ? 1 : 0, 170, 14, Math.min(dt, 1 / 30));
     material.uniforms.uHover.value = hover.current.x;
-    if (loaded.current) appear.current.t += Math.min(dt, 1 / 30);
-    const fade = THREE.MathUtils.smoothstep(appear.current.t, 0, 0.6);
-    material.uniforms.uAlpha.value = shared.hidden.current === project.id ? 0 : fade;
+    const step = Math.min(dt, 1 / 30);
+    if (shared.sunk.current) wait.current = index * 0.09;
+    else if (loaded.current) wait.current -= step;
+    const up = !shared.sunk.current && wait.current <= 0;
+    // Quick and plain on the way down; a springy bob on the way up.
+    spring(sink.current, up ? 0 : 1, up ? 60 : 90, up ? 9.5 : 19, step);
+    material.uniforms.uSink.value = sink.current.x;
+    if (index < 3) shared.water.stir.current = Math.max(shared.water.stir.current, Math.abs(sink.current.v));
+    material.uniforms.uAlpha.value = shared.hidden.current === project.id ? 0 : 1;
   });
 
   return (
@@ -356,8 +382,10 @@ function Scene({
       if (!hit || Math.abs(hit.y) > H / 2) return -1;
       const s = hit.angle * R + current.current.x;
       const i = Math.round(s / SPACING);
-      if (i < 0 || i >= works.length || Math.abs(s - i * SPACING) > W / 2) return -1;
-      return i;
+      if (Math.abs(s - i * SPACING) > W / 2) return -1;
+      const loop = Math.max(works.length, 4);
+      const k = ((i % loop) + loop) % loop;
+      return k < works.length ? k : -1;
     };
   }, [cast, shared, works.length]);
 
@@ -369,7 +397,7 @@ function Scene({
       const v = new THREE.Vector3();
       for (const dx of [-W / 2, 0, W / 2]) {
         for (const y of [-H / 2, H / 2]) {
-          const a = (index * SPACING - current.current.x + dx) / R;
+          const a = (place(index, current.current.x, works.length) + dx) / R;
           v.set(R * Math.sin(a), y, -R * Math.cos(a)).project(camera);
           const x = box.left + ((v.x + 1) / 2) * box.width;
           const yy = box.top + ((1 - v.y) / 2) * box.height;
@@ -379,11 +407,16 @@ function Scene({
       }
       return Number.isFinite(minX) ? new DOMRect(minX, minY, maxX - minX, maxY - minY) : null;
     };
-  }, [camera, gl, shared]);
+  }, [camera, gl, shared, works.length]);
 
   useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 1 / 30);
     const pos = current.current;
+    if (shared.jump.current) {
+      shared.jump.current = false;
+      pos.x = shared.target.current;
+      pos.v = 0;
+    }
     const before = pos.x;
     spring(pos, shared.target.current, 60, 13, dt);
     const speed = (pos.x - before) / Math.max(dt, 1e-4); // arc units per second
@@ -432,7 +465,8 @@ function Scene({
     common.uLight.value.set(-0.45 + (ndc?.x ?? 0) * 0.35, 0.6 + (ndc?.y ?? 0) * 0.25, 0.65).normalize();
 
     // Water: where the cursor touches the pool (below the cards), and how fast the strip moves.
-    shared.water.speed.current = speed;
+    shared.water.speed.current = Math.abs(speed) + shared.water.stir.current * 1.6;
+    shared.water.stir.current = 0;
     shared.water.pointer.current = null;
     if (ndc && hovered < 0) {
       raycaster.setFromCamera(ndc, camera);
@@ -447,7 +481,7 @@ function Scene({
     group.current?.children.forEach((child, i) => {
       // uS is shared by the card and its reflection, so setting it on one moves both.
       const m = (child.children[0] as THREE.Mesh).material as THREE.ShaderMaterial;
-      const s = i * SPACING - pos.x;
+      const s = place(i, pos.x, works.length);
       m.uniforms.uS.value = s;
       m.uniforms.uFocus.value = 1 - THREE.MathUtils.smoothstep(Math.abs(s), SPACING * 0.42, SPACING * 0.62);
       child.visible = Math.abs(s / R) < 1.2;
@@ -473,15 +507,18 @@ function Scene({
 }
 
 export default function WorksGallery3D({
-  works,
+  group,
+  onGroup,
   onOpen,
   openId,
 }: {
-  works: Project[];
+  group: Group;
+  onGroup: (id: string) => void;
   onOpen: (p: Project, origin: DOMRect | null) => void;
   openId: string | null;
 }) {
   const wrapper = useRef<HTMLDivElement>(null);
+  const [works, setWorks] = useState(group.works); // trails `group` while the old cards sink
   const stage = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [hovering, setHovering] = useState(false);
@@ -493,7 +530,9 @@ export default function WorksGallery3D({
     pickRef: { current: null },
     rectRef: { current: null },
     hidden: { current: null },
-    water: { pointer: { current: null }, speed: { current: 0 }, dropAt: { current: null } },
+    sunk: { current: false },
+    jump: { current: false },
+    water: { pointer: { current: null }, speed: { current: 0 }, stir: { current: 0 }, dropAt: { current: null } },
     orb: { current: { x: 0, y: 0, vx: 0, vy: 0, visible: false, mode: "drag" } },
   }).current;
   shared.hidden.current = openId;
@@ -527,6 +566,27 @@ export default function WorksGallery3D({
       window.removeEventListener("resize", onScroll);
     };
   }, [maxArc, shared]);
+
+  // A new group: the cards go under, the strip is swapped while empty, the next ones rise.
+  useEffect(() => {
+    if (group.works === works) return;
+    shared.sunk.current = true;
+    const timer = setTimeout(() => {
+      const el = wrapper.current;
+      // Already inside the gallery: start the new strip from its first card.
+      if (el && el.getBoundingClientRect().top < 0) {
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
+      }
+      setWorks(group.works);
+      setIndex(0);
+      shared.jump.current = true;
+      shared.sunk.current = false;
+    }, 520);
+    return () => {
+      clearTimeout(timer);
+      shared.sunk.current = false;
+    };
+  }, [group, works, shared]);
 
   // Only render frames while the gallery is on screen.
   useEffect(() => {
@@ -615,11 +675,28 @@ export default function WorksGallery3D({
     }
   };
 
-  const project = works[index];
+  const project = works[Math.min(index, works.length - 1)];
 
   return (
     <div ref={wrapper} style={{ height: `calc(100vh + ${(works.length - 1) * SCROLL_PER_CARD_VH}vh)` }}>
       <div className="sticky top-14 flex h-[calc(100vh-3.5rem)] flex-col">
+        <div role="group" aria-label="Project groups" className="absolute inset-x-0 top-0 z-10 flex justify-center gap-x-8 px-8 pt-5 xl:gap-x-12">
+          {groups.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              aria-pressed={g.id === group.id}
+              aria-label={`${g.name}, ${g.works.length} projects`}
+              onClick={() => onGroup(g.id)}
+              className={`group-tab flex min-h-11 items-start gap-1 whitespace-nowrap font-serif text-2xl leading-none xl:text-3xl ${
+                g.id === group.id ? "text-ink" : "text-subtle hover:text-ink"
+              }`}
+            >
+              <span>{g.name}</span>
+              <span className="text-base xl:text-lg">{g.works.length}</span>
+            </button>
+          ))}
+        </div>
         <div
           ref={stage}
           className="relative min-h-0 flex-1 cursor-none touch-pan-y select-none [mask-image:linear-gradient(#000_80%,transparent)]"
@@ -650,7 +727,7 @@ export default function WorksGallery3D({
           </div>
           <Canvas
             flat
-            dpr={[1, 1.75]}
+            dpr={[1, 2]}
             frameloop={inView ? "always" : "never"}
             camera={{ position: [0, 0, CAM_Z], fov: 34, near: 0.1, far: 50 }}
             gl={{ antialias: true, alpha: true }}

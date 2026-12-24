@@ -7,7 +7,7 @@ export default function Skills() {
       <h2 id="skills-title" className="font-serif text-5xl leading-none text-ink sm:text-7xl">
         What I build with
       </h2>
-      <div className="mt-10 grid gap-12 sm:mt-14 lg:grid-cols-3 lg:gap-8">
+      <div className="mt-10 grid gap-12 sm:mt-14 sm:grid-cols-2 sm:gap-x-8 xl:grid-cols-4">
         {skillGroups.map((g) => (
           <div key={g.name}>
             <h3 className="text-lg text-ink">{g.name}</h3>

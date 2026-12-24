@@ -28,6 +28,9 @@ const themeVars = ({ bg, ink }: Project["theme"]) => {
   } as React.CSSProperties;
 };
 
+// Single phone or side-panel screens stand next to each other instead of filling the page.
+const phones = (p: Project) => p.gallery?.every((g) => g.width && g.width < 800);
+
 const EASE = "cubic-bezier(0.7, 0, 0.15, 1)";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -176,6 +179,9 @@ export default function ProjectPanel({
     closing.current = true;
     const finish = () => {
       el.close();
+      // The fades below hold their last frame; left in place, the next page would open with
+      // its background still at opacity 0 and the home page showing through.
+      el.getAnimations({ subtree: true }).forEach((a) => a.cancel());
       closing.current = false;
       onClosed();
     };
@@ -330,15 +336,20 @@ export default function ProjectPanel({
             </div>
 
             {project.gallery && project.gallery.length > 0 && (
-              <div data-reveal className="mt-16 flex flex-col gap-12 sm:mt-24 sm:gap-20">
+              <div
+                data-reveal
+                className={`mt-16 gap-12 sm:mt-24 ${
+                  phones(project) ? "grid sm:grid-cols-3 sm:gap-8" : "flex flex-col sm:gap-20"
+                }`}
+              >
                 {project.gallery.map((g) => (
-                  <figure key={g.src}>
+                  <figure key={g.src} style={{ maxWidth: g.width }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={g.src}
                       alt={g.caption}
                       loading="lazy"
-                      className="aspect-[1.6] w-full rounded-xl object-cover object-top"
+                      className={`w-full rounded-xl object-cover object-top ${phones(project) ? "" : "aspect-[1.6]"}`}
                     />
                     <figcaption className="mt-3 max-w-[46rem] text-lg text-ink">{g.caption}</figcaption>
                   </figure>
@@ -362,7 +373,7 @@ export default function ProjectPanel({
                   </span>
                   <span className="mt-4 block text-xl">{next.subtitle}</span>
                 </span>
-                <ProjectImage project={next} className="transition-transform duration-500 group-hover:-translate-y-1.5" />
+                <ProjectImage project={next} sizes="(min-width: 40rem) 38vw, 100vw" className="transition-transform duration-500 group-hover:-translate-y-1.5" />
               </button>
             )}
           </article>

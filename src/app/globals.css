@@ -110,6 +110,73 @@ p {
   }
 }
 
+/* A group of projects (GroupList): water in the group's colour fills the row. */
+.group-row {
+  position: relative;
+  overflow: hidden;
+  color: var(--color-ink);
+  transition: color 0.35s 0.08s;
+}
+.group-row:focus-visible {
+  outline-offset: -4px;
+}
+.group-water {
+  position: absolute;
+  inset: 0;
+  background: var(--row-bg);
+  transform: translateY(calc(100% + 1.75rem));
+  transition: transform 0.75s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.group-water svg {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 200%;
+  height: 1.6rem;
+  fill: var(--row-bg);
+  transition: transform 1.1s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.group-row[data-on] {
+  color: var(--row-ink);
+}
+.group-row[data-on] .group-water {
+  transform: none;
+}
+.group-covers {
+  position: relative;
+  display: none;
+  flex-shrink: 0;
+}
+.group-covers img {
+  width: clamp(8rem, 13vw, 13rem);
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: 0.6rem;
+  margin-left: -5.5rem;
+  transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.2, 1);
+  transform: translateX(calc((3 - var(--i)) * 1.4rem));
+}
+.group-row[data-on] .group-covers img {
+  transform: none;
+}
+@media (min-width: 64rem) {
+  .group-covers {
+    display: flex;
+  }
+}
+@media (hover: hover) {
+  .group-row:hover {
+    color: var(--row-ink);
+  }
+  .group-row:hover .group-water,
+  .group-row:hover .group-covers img {
+    transform: none;
+  }
+  .group-row:hover .group-water svg {
+    transform: translateX(-35%);
+  }
+}
+
 .button-solid,
 .button-soft {
   display: inline-flex;

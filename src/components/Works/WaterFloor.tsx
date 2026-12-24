@@ -153,6 +153,8 @@ export type WaterControls = {
   pointer: { current: THREE.Vector2 | null };
   // Arc speed of the strip, for a faint wake along the front of the cards.
   speed: { current: number };
+  // Fastest vertical speed of a card this frame, as it goes under or comes up.
+  stir: { current: number };
   // Called when the user clicks the water.
   dropAt: { current: ((x: number, z: number) => void) | null };
 };

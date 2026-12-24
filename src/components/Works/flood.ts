@@ -222,7 +222,6 @@ attribute vec3 aK;    // kind (0 bubble, 1 drop), velocity (px/s)
 uniform vec2 uRes;
 uniform float uDpr;
 uniform float uMaxSize;
-uniform vec3 uTint;
 varying float vA;
 varying float vK;
 varying float vR;      // radius, CSS px
@@ -244,6 +243,7 @@ void main() {
 
 const PFRAG = `
 precision mediump float;
+uniform vec3 uTint;
 varying float vA;
 varying float vK;
 varying float vR;

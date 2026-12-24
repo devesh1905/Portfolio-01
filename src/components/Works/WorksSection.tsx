@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { works, type Project } from "@/lib/portfolio";
+import { groups, works, type Project } from "@/lib/portfolio";
+import GroupList from "./GroupList";
 import WorksFallback from "./WorksFallback";
 import ProjectPanel from "./ProjectPanel";
 
@@ -31,7 +32,29 @@ export default function WorksSection() {
   // Server render and first paint use the flat list; large screens upgrade to 3D after mount.
   const [use3D, setUse3D] = useState(false);
   const [open, setOpen] = useState<{ project: Project; origin: DOMRect | null } | null>(null);
+  const [groupId, setGroupId] = useState<string | null>(groups[0].id);
+  const group = groups.find((g) => g.id === groupId) ?? groups[0];
+  const gallery = useRef<HTMLDivElement>(null);
   const closePanel = useRef<(() => void) | null>(null);
+
+  // Flat layout: opening one group closes another, possibly above it. Keep the tapped row still.
+  const anchor = useRef<{ row: HTMLElement; top: number } | null>(null);
+  const toggleGroup = (id: string, row: HTMLElement) => {
+    anchor.current = { row, top: row.getBoundingClientRect().top };
+    setGroupId((g) => (g === id ? null : id));
+  };
+  useLayoutEffect(() => {
+    const a = anchor.current;
+    anchor.current = null;
+    if (a) window.scrollBy({ top: a.row.getBoundingClientRect().top - a.top, behavior: "instant" });
+  }, [groupId]);
+
+  // 3D layout: choosing a group takes you down to its gallery.
+  const goToGroup = (id: string) => {
+    setGroupId(id);
+    const el = gallery.current;
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 56, behavior: "smooth" });
+  };
 
   // Each project page has its own URL (#blackonyx), so it can be shared and Back closes it.
   const onOpen = (project: Project, origin: DOMRect | null) => {
@@ -87,18 +110,24 @@ export default function WorksSection() {
           Work
         </h2>
         <p className="mt-4 max-w-2xl text-xl text-muted">
-          {use3D
-            ? `Scroll or drag to move through ${works.length} projects. Select one for the full story.`
-            : `${works.length} projects. Select one for the full story.`}
+          {`${works.length} projects in ${groups.length - 1} groups. Choose one to see what’s inside.`}
         </p>
       </div>
 
       {use3D ? (
-        <WorksGallery3D works={works} onOpen={onOpen} openId={open?.project.id ?? null} />
+        <>
+          <GroupList groups={groups} selected={group.id} onSelect={goToGroup} />
+          <div ref={gallery} className="mt-16">
+            <WorksGallery3D group={group} onGroup={setGroupId} onOpen={onOpen} openId={open?.project.id ?? null} />
+          </div>
+        </>
       ) : (
-        <div className="mt-10 px-4 pb-6 sm:px-8 sm:pb-24">
-          <WorksFallback works={works} onOpen={onOpen} openId={open?.project.id ?? null} />
-        </div>
+        <GroupList
+          groups={groups}
+          selected={groupId}
+          onSelect={toggleGroup}
+          body={(g) => <WorksFallback works={g.works} onOpen={onOpen} openId={open?.project.id ?? null} />}
+        />
       )}
 
       <ProjectPanel

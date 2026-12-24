@@ -39,7 +39,7 @@ export default function Nav() {
         <a href="#top" className="flex min-h-11 items-center whitespace-nowrap font-serif text-lg text-ink sm:text-xl">
           Deveshwar S
         </a>
-        <ul className="-mr-1.5 flex items-center text-[0.95rem] sm:-mr-3 sm:text-base">
+        <ul className="-mr-1.5 flex items-center text-[0.95rem] max-[359px]:text-[0.82rem] sm:-mr-3 sm:text-base">
           {LINKS.map((link) => (
             <li key={link.id} className={link.wide ? "hidden min-[390px]:block" : undefined}>
               <a
