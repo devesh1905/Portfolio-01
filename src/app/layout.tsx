@@ -30,7 +30,7 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Deveshwar S | Full-Stack & AI Developer",
-  description: "Portfolio of Deveshwar S, a full-stack and AI developer in Chennai. Ten projects including Black Onyx, FloodLine, AudioLens and Project EtherWave.",
+  description: "Portfolio of Deveshwar S, a full-stack and AI developer in Chennai. Projects include Black Onyx, Quiet, Beyond the Canopy, FloodLine and KnotOS.",
   keywords: ["Deveshwar S", "Full-Stack Developer", "AI Developer", "Black Onyx", "FloodLine", "Next.js", "FastAPI", "Chennai Developer"],
   openGraph: {
     title: "Deveshwar S | Full-Stack & AI Developer",

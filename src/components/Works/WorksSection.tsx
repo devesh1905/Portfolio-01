@@ -88,8 +88,8 @@ export default function WorksSection() {
         </h2>
         <p className="mt-3 max-w-2xl text-muted">
           {use3D
-            ? "Scroll or drag to move through ten projects. Select one for the full story."
-            : "Ten projects from the last year. Select one for the full story."}
+            ? `Scroll or drag to move through ${works.length} projects. Select one for the full story.`
+            : `${works.length} projects from the last year. Select one for the full story.`}
         </p>
       </div>
 

@@ -320,6 +320,18 @@ export default function ProjectPanel({
                     <GithubIcon size={16} /> View code
                   </a>
                 )}
+                {project.links?.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-line px-5 text-sm hover:border-gold"
+                  >
+                    {l.label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+                {project.credits && <p className="text-sm text-subtle">{project.credits}</p>}
               </aside>
             </div>
 

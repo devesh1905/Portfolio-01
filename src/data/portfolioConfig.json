@@ -26,17 +26,17 @@
       ],
       "features": [
         "Lossless Raw PCM 16-bit 48kHz audio streaming over local network",
-        "Sub-100ms latency with self-healing buffer compensation algorithms",
+        "Latency as low as about 59 ms measured on a phone, with self-healing buffer compensation",
         "Bypasses proprietary client apps using WebSockets and Web Audio API",
         "Hardware-inspired console with responsive visualizer and volume control"
       ],
       "githubUrl": "https://github.com/devesh1905/project-etherwave",
       "image": "/projects/etherwave.webp",
-      "imageAlt": "EtherWave desktop app streaming system audio to a phone",
+      "imageAlt": "EtherWave in the browser before and after connecting: a flat line on the left, and a live waveform, stereo meters and stream figures on the right",
       "gallery": [
         {
           "src": "/projects/etherwave-2.webp",
-          "caption": "The phone page before and after connecting: live level meters, about 59 ms latency at 1.54 Mbps."
+          "caption": "The stream monitor during a desktop test: live waveform, stereo meters and stream figures."
         }
       ]
     },
@@ -316,6 +316,294 @@
       ],
       "image": "/projects/client-pricing.webp",
       "imageAlt": "Cover for the multi-currency price-comparison platform"
+    },
+    {
+      "id": "canopy",
+      "title": "Beyond the Canopy",
+      "subtitle": "Wildlife Monitoring That Knows What It Doesn't Know",
+      "description": "Takes a folder of forest recordings and camera-trap photos and gives each file one of four answers: known, uncertain, possibly new, or noise. Unfamiliar sounds are flagged and grouped for an expert instead of being given a wrong name. A second model separates real species loss from species that only stopped being detected.",
+      "status": "Completed",
+      "badge": "Ooty Hacks 2026 entry",
+      "techStack": [
+        "Python",
+        "PyTorch",
+        "Perch 2.0",
+        "BioCLIP 2",
+        "scikit-learn",
+        "Next.js"
+      ],
+      "features": [
+        "Built by team Protectech, a team of four, for Ooty Hacks 2026 (Mission 02)",
+        "Every answer comes with a calibrated confidence and its five likeliest species",
+        "Groups similar unknown sounds: with hoopoe hidden from training, one group of 312 clips held 311 hoopoes",
+        "One command scores a folder of audio and photos without a GPU",
+        "On clean clips the first guess is right 84% of the time; real forest recordings are much harder, at 41% of 5-second windows"
+      ],
+      "githubUrl": "https://github.com/devesh1905/beyond-the-canopy",
+      "links": [
+        {
+          "label": "Live demo",
+          "href": "https://beyond-the-canopy-beta.vercel.app"
+        }
+      ],
+      "stats": [
+        "182 species by sound",
+        "4 honest answers",
+        "Sound + photo"
+      ],
+      "credits": "Uses the pretrained models Perch 2.0, BioCLIP 2 and MegaDetector, with recordings from BirdCLEF 2024 and Xeno-canto and photos from Caltech Camera Traps.",
+      "image": "/projects/canopy.webp",
+      "imageAlt": "Beyond the Canopy dashboard: a green spectrogram of a bird recording split by a slider, clean on the left and with added rain noise on the right, below counts for 9,037 audio clips and 773 rejected as noise",
+      "gallery": [
+        {
+          "src": "/projects/canopy-2.webp",
+          "caption": "Sounds the model couldn't place, sorted into 45 groups for an expert to review."
+        },
+        {
+          "src": "/projects/canopy-3.webp",
+          "caption": "Real decline or just silence? Species presence, corrected for gaps in recording (synthetic data supplied with the mission)."
+        }
+      ]
+    },
+    {
+      "id": "quiet",
+      "title": "Quiet",
+      "subtitle": "A Calm Android Launcher Made of Water",
+      "description": "A text-only Android home screen that helps you use your phone less, with honest screen time, app limits, focus sessions and a daily public-domain painting. Quiet Underwater is a second edition of the same app, where the home screen is simulated water and the things you touch behave like glass.",
+      "status": "Released on GitHub, in development",
+      "badge": "Android app",
+      "techStack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "AGSL shaders",
+        "Room",
+        "WorkManager"
+      ],
+      "features": [
+        "Live water: touch and tilt move it, and it bends whatever lies beneath",
+        "Glass physics: dragged apps merge into folders, notification bubbles bounce, keyboard keys press on springs",
+        "On the lock screen the water stands at the battery level, and plugging in a charger pours more in",
+        "Screen time, app limits, focus sessions and a notification filter, with no accessibility service"
+      ],
+      "githubUrl": "https://github.com/devesh1905/quiet-underwater",
+      "links": [
+        {
+          "label": "Classic edition",
+          "href": "https://github.com/devesh1905/quiet-launcher"
+        }
+      ],
+      "stats": [
+        "120 physics steps a second",
+        "184 unit tests",
+        "2 editions"
+      ],
+      "image": "/projects/quiet.webp",
+      "imageAlt": "Three phone screens of Quiet Underwater: a home screen with a clock and a framed Renoir flower painting half under water, a lock screen with a jet of water breaking the surface, and a glass keyboard over a painting",
+      "gallery": [
+        {
+          "src": "/projects/quiet-2.webp",
+          "caption": "Classic Quiet: home, music player, and a lock screen that grows calmer the less you use your phone (design previews)."
+        },
+        {
+          "src": "/projects/quiet-3.webp",
+          "caption": "The water lock screen, notifications as bubbles, and the full app list (demo content)."
+        }
+      ]
+    },
+    {
+      "id": "jarvis",
+      "title": "Jarvis",
+      "subtitle": "Local-First Voice Assistant for Windows and Android",
+      "description": "A personal assistant you talk or type to on a Windows PC and an Android phone. It answers, remembers, manages tasks, shares files between devices and runs tools for you. The language model can run on your own GPU or CPU, on a server you control, or through a hosted API you choose.",
+      "status": "Work in progress, personal use",
+      "badge": "Personal project",
+      "techStack": [
+        "Python",
+        "Tauri (Rust)",
+        "React",
+        "TypeScript",
+        "Kotlin",
+        "llama.cpp"
+      ],
+      "features": [
+        "Every tool has a fixed risk level that comes from the tool registry, never from the model",
+        "Consequential actions, such as sending a message, wait for a yes by voice or tap; the riskiest need a biometric approval on the phone",
+        "Text from web pages, emails and files is treated as untrusted, and a kill switch stops everything",
+        "The laptop and phone share tasks, approvals, files and clipboard over a private network"
+      ],
+      "githubUrl": "",
+      "stats": [
+        "161 tools, each with a risk level",
+        "26 always need approval",
+        "PC + phone"
+      ],
+      "credits": "Adapts MIT-licensed code or design from MemOS and jarvis_experiment, both by pranithvelar. Not connected with Marvel.",
+      "image": "/projects/jarvis.webp",
+      "imageAlt": "Jarvis overlay on a dark desktop: a bar with a glowing orb says 'That needs your OK' below a card asking to allow or refuse sending the weekly summary email, with a task board open on the right",
+      "gallery": [
+        {
+          "src": "/projects/jarvis-2.webp",
+          "caption": "The Android app: an approval request, the task board and file sharing (demo data)."
+        }
+      ]
+    },
+    {
+      "id": "tars",
+      "title": "TARS",
+      "subtitle": "A Custom Android Client for an AI Assistant",
+      "description": "A personal Android app for talking to the Instinct AI assistant over Telegram, with its own interface, notifications and voice. A glossy liquid ball turns into a 3D object that matches the reply, and the assistant can put interactive cards on the home screen.",
+      "status": "Working, personal use",
+      "badge": "Android app",
+      "techStack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "OpenGL ES (GLSL)",
+        "TDLib",
+        "sherpa-onnx",
+        "Firebase"
+      ],
+      "features": [
+        "Liquid ball: a real-time shader that melts into an object, each written as a formula instead of a downloaded model",
+        "Cards the assistant writes itself run in a sandbox with no internet access",
+        "Phone commands are signed with HMAC-SHA256, with a separate switch for each ability",
+        "Speech recognition and speech run on the phone"
+      ],
+      "githubUrl": "",
+      "stats": [
+        "99 3D objects",
+        "On-device speech",
+        "Signed commands"
+      ],
+      "credits": "Unofficial client for Instinct, over Telegram. Not affiliated with or endorsed by Instinct. Lettering: Humane by Rajesh Rajput.",
+      "image": "/projects/tars.webp",
+      "imageAlt": "Three TARS phone screens: a glossy black 3D train above an answer about a train to Chennai, a journey card with a small lit train on its route, and a chat with a large black liquid ball above a photo and a file being sent",
+      "gallery": [
+        {
+          "src": "/projects/tars-2.webp",
+          "caption": "A grocery card, the library of 3D objects and the full-screen alarm (sample data)."
+        }
+      ]
+    },
+    {
+      "id": "isai",
+      "title": "Isai",
+      "subtitle": "An Offline Piano Teacher for Windows Laptops",
+      "description": "Isai (Tamil for \"music\") teaches beginners electric keyboard, starting with letters on the keys and moving to standard sheet music as the letters fade. It has a step-by-step course, a song library covering Western, classical and Tamil music, and a player that can wait for you to press the right notes.",
+      "status": "Working, personal use",
+      "badge": "Personal project",
+      "techStack": [
+        "JavaScript",
+        "Web MIDI",
+        "Web Audio",
+        "Canvas",
+        "Node.js"
+      ],
+      "features": [
+        "Three ways to play: listen, wait for me, or in time, one hand or both",
+        "Listens through a MIDI keyboard or the laptop's microphone (tested with simulated input so far)",
+        "Imports sheet music from a PDF, an image or MusicXML, then lets you fix the notes",
+        "Piano sound is synthesised in code, and everything runs offline with no account"
+      ],
+      "githubUrl": "",
+      "stats": [
+        "36 lessons",
+        "50 songs",
+        "0 npm dependencies"
+      ],
+      "image": "/projects/isai.webp",
+      "imageAlt": "Isai song player showing an easy version of Für Elise: a two-stave score on top, falling notes in the middle and a piano keyboard below with one key lit for each hand",
+      "gallery": [
+        {
+          "src": "/projects/isai-2.webp",
+          "caption": "The Today screen offers the next lesson under a kolam drawn in code."
+        },
+        {
+          "src": "/projects/isai-3.webp",
+          "caption": "Six stages take a beginner from finding C to reading and performing."
+        }
+      ]
+    },
+    {
+      "id": "knotos",
+      "title": "KnotOS",
+      "subtitle": "Wedding Planning from Enquiry to Final Payment",
+      "description": "A management system for a wedding-planning firm that carries each wedding from the first enquiry to the last vendor payment. Planners manage enquiries, tasks, vendor quotes and the wedding day, while the founder sees profit across the season. Couples and vendors use private links without logging in.",
+      "status": "Completed",
+      "badge": "Odoo x GCET Hackathon 2026",
+      "techStack": [
+        "Next.js",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL",
+        "Gemini",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "AI reads vendor quote PDFs and compares them side by side; the planner reviews before anything is saved",
+        "The first payment generates the task plan, and the winning quote becomes a booking",
+        "The wedding-day control room works offline, with QR check-in for vendors",
+        "Settlement blocks duplicate payments and feeds the founder's profit dashboard"
+      ],
+      "githubUrl": "https://github.com/devesh1905/Wedding-Planner-Odoo-Hyderabad",
+      "stats": [
+        "25 data models",
+        "Works offline on the day",
+        "No login for couples"
+      ],
+      "image": "/projects/knotos.webp",
+      "imageAlt": "KnotOS package builder: a couple picks events and services on the left, with a summary and an indicative cost estimate on the right",
+      "gallery": [
+        {
+          "src": "/projects/knotos-2.webp",
+          "caption": "Couples describe their wedding and see an indicative estimate alongside."
+        },
+        {
+          "src": "/projects/knotos-3.webp",
+          "caption": "The same enquiry on a phone, from first details to package choices."
+        }
+      ]
+    },
+    {
+      "id": "liv2care",
+      "title": "Liv2care",
+      "subtitle": "Care Coordination for Liver Risk in Diabetes",
+      "description": "Coordinates liver-risk assessment for people with type 2 diabetes: the doctor decides, the platform coordinates, the patient completes each step and the doctor sees the outcome. It never diagnoses, scores patients or makes clinical decisions; licensed doctors do the clinical work. The demo uses fake patients and simulated messages.",
+      "status": "Working demo",
+      "badge": "Health-a-thon 2026, build sprint",
+      "techStack": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "Gemini API",
+        "Playwright",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Technical lead on Team LIVACARE, shortlisted for the Health-a-thon 2026 build sprint",
+        "Patients book from a link, with no app or account, in English or Hindi",
+        "Missed visits are caught and a new time is offered",
+        "Access rules are enforced in the database, and the AI only words messages; it never sees lab values"
+      ],
+      "githubUrl": "https://github.com/devesh1905/liv2care",
+      "links": [
+        {
+          "label": "Live demo",
+          "href": "https://liv2care.vercel.app"
+        }
+      ],
+      "stats": [
+        "6 staff roles",
+        "English + Hindi",
+        "No app for patients"
+      ],
+      "image": "/projects/liv2care.webp",
+      "imageAlt": "Liv2care treating-doctor dashboard with four status counts and a table of demo patients, their pathway stage and next action",
+      "gallery": [
+        {
+          "src": "/projects/liv2care-2.webp",
+          "caption": "The patient view in the prototype: booking in English or Hindi, and a completed journey."
+        }
+      ]
     }
   ],
   "achievements": [

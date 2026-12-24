@@ -10,6 +10,10 @@ export type Project = {
   techStack: string[];
   features: string[];
   githubUrl: string;
+  // Demos and further repos, shown next to the code link.
+  links?: { label: string; href: string }[];
+  // Attribution or disclaimers, shown under the links.
+  credits?: string;
   stats?: string[];
   image?: string;
   imageAlt?: string;
@@ -29,15 +33,22 @@ const projects = data.projects as Project[];
 // Gallery order: strongest work first, client covers spread out between the rest.
 const WORK_ORDER = [
   "blackonyx",
+  "quiet",
+  "canopy",
   "floodline",
+  "jarvis",
+  "knotos",
+  "client-erp",
+  "tars",
+  "liv2care",
+  "isai",
   "codeguard",
   "audiolens",
-  "etherwave",
-  "client-erp",
-  "starbell",
-  "fotocode",
   "client-payments",
+  "etherwave",
+  "starbell",
   "client-pricing",
+  "fotocode",
 ];
 
 export const works: Project[] = WORK_ORDER.map((id) => projects.find((p) => p.id === id)).filter(

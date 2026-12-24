@@ -23,7 +23,7 @@ const W = 3.6; // card width (1.6:1, matches the 1200x750 screenshots)
 const H = 2.25;
 const GAP = 0.32;
 const SPACING = W + GAP; // distance between card centres along the arc
-const SCROLL_PER_CARD_VH = 32; // page scroll needed to move one card
+const SCROLL_PER_CARD_VH = 20; // page scroll needed to move one card
 
 const FLOOR_Y = -H / 2 - 0.4;
 
