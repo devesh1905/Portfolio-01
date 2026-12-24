@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Fraunces:opsz,wght@9..144,300&family=Young+Serif&family=Archivo:wdth,wght@75..125,500..900&family=Saira+Condensed:wght@600&family=Yeseva+One&family=Big+Shoulders+Display:wght@800&family=Manrope:wght@700;800&family=Bricolage+Grotesque:wght@800&family=JetBrains+Mono:wght@500;800&family=Unbounded:wght@700&family=Baloo+2:wght@800&family=Instrument+Serif&family=Syne:wght@800&family=Reem+Kufi:wght@700&family=Noto+Sans:wght@800&family=Arima:wght@700&display=block">
+<style>body{margin:0;overflow:hidden}svg,canvas{display:block}</style><div id="s"></div>
+<script type="module">
+  const mods = await Promise.all(["./a.js", "./b.js", "./c.js", "./d.js"].map((m) => import(m).catch(() => ({}))));
+  const all = Object.assign({}, ...mods.map((m) => ({ ...m, ...(m.default ?? {}) })));
+  window.ids = Object.keys(all).filter((k) => k !== "default");
+  window.show = async (n) => { const r = await all[n](); s.innerHTML = ""; typeof r === "string" ? (s.innerHTML = r) : s.append(r);
+    await Promise.all([...document.fonts].filter((f) => s.textContent.trim()).map(() => 0)); await document.fonts.ready;
+    for (const t of s.querySelectorAll("text")) await document.fonts.load(`${t.getAttribute("font-weight") ?? 400} 40px "${t.getAttribute("font-family")}"`, t.textContent); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); };
+</script>

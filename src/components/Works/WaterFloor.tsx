@@ -11,8 +11,7 @@ import * as THREE from "three";
 // Two things make it read as water rather than a shiny floor:
 // 1. A height-field ripple simulation (the classic two-buffer wave equation) runs on the CPU
 //    at a fixed 120 Hz. The cursor, the moving strip and falling drops push it.
-// 2. The shader derives all the light from that surface: the slope bends the reflection and
-//    the floor grid underneath, the curvature focuses light into caustics, and a very tight
+// 2. The shader derives all the light from that surface: the slope bends the reflection and, the curvature focuses light into caustics, and a very tight
 //    specular adds glints. A few analytic swells keep it alive when nothing touches it.
 //
 // The reflection is the mirrored card copies (layer 1) rendered into a texture just before the
@@ -45,16 +44,9 @@ const fragment = /* glsl */ `
   uniform sampler2D uRefl;
   uniform vec2 uRes;
   uniform float uTime;
-  uniform float uOffset;
-  uniform float uR;
-  uniform vec3 uGold;
+  uniform vec3 uFoam;
   uniform vec3 uDeep;
   varying vec3 vPos;
-
-  float gridLine(float v, float spacing) {
-    float g = abs(fract(v / spacing - 0.5) - 0.5) / fwidth(v / spacing);
-    return 1.0 - min(g, 1.0);
-  }
 
   void main() {
     vec2 uv = (vPos.xz - vec2(${X0.toFixed(1)}, ${Z0.toFixed(1)})) / vec2(${SX.toFixed(1)}, ${SZ.toFixed(1)});
@@ -91,17 +83,13 @@ const fragment = /* glsl */ `
     vec3 refl = vec3(r0.r, texture2D(uRefl, suv + o * 1.07).g, texture2D(uRefl, suv + o * 1.15).b);
     refl += uDeep * (1.0 - r0.a);
 
-    // The old floor grid, now lying under the water: shifted by refraction, lit by caustics.
+    // The bed of the pool: only the light the ripples focus on it.
     float depth = 0.45;
-    vec2 bed = vPos.xz - vec2(N.x, N.z) * depth * 2.2;
-    float rad = length(bed);
-    float ang = atan(bed.x, -bed.y);
-    float line = max(gridLine(ang * uR + uOffset, 0.62), gridLine(rad, 0.62));
     float c = max(-lap * 1.1, 0.0);
     c = c * c / (1.0 + 0.6 * c);
     float path = depth / max(ndv, 0.12);
-    vec3 bedCol = uDeep + uGold * (line * 0.09 + c * 0.45);
-    bedCol *= exp(-path * vec3(0.55, 0.75, 1.15)); // warm water: blue goes first, gold stays
+    vec3 bedCol = uDeep + uFoam * c * 0.45;
+    bedCol *= exp(-path * vec3(1.15, 0.55, 0.65)); // sea water: red goes first
 
     vec3 col = mix(bedCol, refl, fres);
 
@@ -120,7 +108,7 @@ const fragment = /* glsl */ `
   }
 `;
 
-// Gold drops drawn as glass beads: a dome normal across each point sprite, refraction of a
+// Drops drawn as glass beads: a dome normal across each point sprite, refraction of a
 // warm gradient, a fresnel rim and a tight highlight from the top left.
 const dropVertex = /* glsl */ `
   attribute float aSize;
@@ -133,7 +121,7 @@ const dropVertex = /* glsl */ `
   }
 `;
 const dropFragment = /* glsl */ `
-  uniform vec3 uGold;
+  uniform vec3 uFoam;
   varying float vAlive;
   void main() {
     if (vAlive < 0.5) discard;
@@ -147,7 +135,7 @@ const dropFragment = /* glsl */ `
     float h = sqrt(1.0 - (1.0 - s) * (1.0 - s));
     vec3 n = normalize(vec3(normalize(p + 1e-4) * (1.0 - h), h + 0.04));
     vec2 q = p - n.xy * 0.45;
-    vec3 col = mix(uGold * 0.55, uGold * 1.25, smoothstep(-1.0, 0.8, -q.y));
+    vec3 col = mix(uFoam * 0.55, uFoam * 1.25, smoothstep(-1.0, 0.8, -q.y));
     col += pow(1.0 - n.z, 3.0) * vec3(1.0, 0.95, 0.85) * 0.5;
     col += pow(max(dot(n, normalize(vec3(-0.45, 0.6, 0.65) + vec3(0.0, 0.0, 1.0))), 0.0), 90.0) * 1.6;
     col += (1.0 - smoothstep(0.0, 0.06, abs(d + 0.05))) * 0.25;
@@ -165,9 +153,8 @@ export type WaterControls = {
   pointer: { current: THREE.Vector2 | null };
   // Arc speed of the strip, for a faint wake along the front of the cards.
   speed: { current: number };
-  // Called to drop gold into the pool: once when the gallery comes into view, and on clicks.
+  // Called when the user clicks the water.
   dropAt: { current: ((x: number, z: number) => void) | null };
-  pour: { current: (() => void) | null };
 };
 
 class Ripples {
@@ -219,15 +206,13 @@ class Ripples {
 
 export default function WaterFloor({
   y,
-  offset,
   controls,
-  gold,
+  foam,
   deep,
 }: {
   y: number;
-  offset: { current: number };
   controls: WaterControls;
-  gold: THREE.Color;
+  foam: THREE.Color;
   deep: THREE.Color;
 }) {
   const sim = useMemo(() => new Ripples(), []);
@@ -252,13 +237,11 @@ export default function WaterFloor({
           uRefl: { value: reflection.texture },
           uRes: { value: new THREE.Vector2(1, 1) },
           uTime: { value: 0 },
-          uOffset: { value: 0 },
-          uR: { value: 5.6 },
-          uGold: { value: gold },
+          uFoam: { value: foam },
           uDeep: { value: deep },
         },
       }),
-    [heightTex, reflection, gold, deep]
+    [heightTex, reflection, foam, deep]
   );
 
   // Drops: a fixed pool of points; size 0 means unused.
@@ -276,9 +259,9 @@ export default function WaterFloor({
         fragmentShader: dropFragment,
         transparent: true,
         depthWrite: false,
-        uniforms: { uGold: { value: gold } },
+        uniforms: { uFoam: { value: foam } },
       }),
-    [gold]
+    [foam]
   );
 
   useEffect(() => {
@@ -287,14 +270,8 @@ export default function WaterFloor({
       drops.push({ x, y: height, z, vx: 0, vy: 0, vz: 0, size: 0.13 + Math.random() * 0.06, delay, crown: false });
     };
     controls.dropAt.current = (x, z) => spawn(x, z, y + 2.6, 0);
-    controls.pour.current = () => {
-      for (let i = 0; i < 6; i++) {
-        spawn(-2.6 + i * 1.05 + (Math.random() - 0.5) * 0.4, -2.4 - Math.random() * 1.6, y + 2.8 + Math.random(), i * 0.16);
-      }
-    };
     return () => {
       controls.dropAt.current = null;
-      controls.pour.current = null;
     };
   }, [controls, drops, y]);
 
@@ -314,7 +291,6 @@ export default function WaterFloor({
   useFrame((state, rawDt) => {
     const dt = Math.min(rawDt, 1 / 20);
     material.uniforms.uTime.value = state.clock.elapsedTime;
-    material.uniforms.uOffset.value = offset.current;
 
     // Cursor: a trail of small rings while it moves over the water.
     const p = controls.pointer.current;

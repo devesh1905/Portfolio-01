@@ -16,7 +16,7 @@ export default function AudioLensDemo() {
   const test = TESTS.find((t) => t.name === selected) ?? TESTS[0];
 
   return (
-    <div className="rounded-2xl border border-line bg-bg p-5">
+    <div className="rounded-2xl bg-panel p-5">
       <p className="mb-3 text-sm text-subtle">Sample findings, one per test. Pick a test.</p>
       <div role="tablist" aria-label="Diagnostic test" className="grid grid-cols-2 gap-1 rounded-xl border border-line p-1 sm:grid-cols-4">
         {TESTS.map((t) => (
@@ -27,14 +27,14 @@ export default function AudioLensDemo() {
             aria-selected={selected === t.name}
             onClick={() => setSelected(t.name)}
             className={`min-h-11 rounded-lg px-2 text-sm ${
-              selected === t.name ? "bg-gold text-gold-ink" : "text-muted hover:text-ink"
+              selected === t.name ? "bg-accent text-accent-ink" : "text-muted hover:text-ink"
             }`}
           >
             {t.name}
           </button>
         ))}
       </div>
-      <div role="tabpanel" className="mt-4 rounded-xl border border-line bg-panel p-4">
+      <div role="tabpanel" className="mt-4 rounded-xl bg-bg p-4">
         <p className="text-sm text-subtle">{test.name}, checked by the rule engine</p>
         <p className="mt-1 text-ink">{test.result}</p>
       </div>

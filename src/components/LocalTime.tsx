@@ -20,7 +20,7 @@ export default function LocalTime() {
   }, []);
 
   return (
-    <p className="font-mono text-[13px]">
+    <p className="text-base">
       Chennai <span className="tabular-nums text-ink">{time ?? "--:--"}</span> IST
     </p>
   );

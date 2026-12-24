@@ -31,22 +31,22 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-air">
       <nav
         aria-label="Main"
-        className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:px-8"
+        className="flex h-14 items-center justify-between gap-2 px-4 sm:px-8"
       >
-        <a href="#top" className="flex min-h-11 items-center whitespace-nowrap font-serif text-base text-ink sm:text-lg">
+        <a href="#top" className="flex min-h-11 items-center whitespace-nowrap font-serif text-lg text-ink sm:text-xl">
           Deveshwar S
         </a>
-        <ul className="flex items-center text-sm">
+        <ul className="-mr-1.5 flex items-center text-[0.95rem] sm:-mr-3 sm:text-base">
           {LINKS.map((link) => (
-            <li key={link.id} className={link.wide ? "hidden sm:block" : undefined}>
+            <li key={link.id} className={link.wide ? "hidden min-[390px]:block" : undefined}>
               <a
                 href={`#${link.id}`}
                 aria-current={active === link.id ? "true" : undefined}
-                className={`flex min-h-11 items-center px-2 transition-colors sm:px-3 ${
-                  active === link.id ? "text-gold" : "text-muted hover:text-ink"
+                className={`flex min-h-11 items-center px-1.5 transition-colors sm:px-3 ${
+                  active === link.id ? "text-ink underline decoration-2 underline-offset-8" : "text-muted hover:text-ink"
                 }`}
               >
                 {link.label}
@@ -58,7 +58,7 @@ export default function Nav() {
               href={personal.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-11 items-center px-2 text-ink underline decoration-gold underline-offset-4 sm:px-3"
+              className="flex min-h-11 items-center px-1.5 text-ink sm:px-3"
             >
               Résumé
             </a>

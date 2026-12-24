@@ -3,7 +3,7 @@
     "name": "Deveshwar S",
     "title": "Full-Stack & AI Developer | B.Tech IT Student",
     "bio": "I am a second-year Information Technology student who builds full-stack web and mobile products, AI agent systems and client platforms. I enjoy turning real problem statements into tested, working software, from bilingual business apps to AI agent security and offline-first emergency tools.",
-    "tagline": "I build full-stack products and AI tools, and test them until they hold up.",
+    "tagline": "Full-stack and AI developer in Chennai.",
     "location": "Chennai, India",
     "email": "deveshwars1905@gmail.com",
     "github": "https://github.com/devesh1905",
@@ -15,7 +15,7 @@
     {
       "id": "etherwave",
       "title": "EtherWave",
-      "subtitle": "Lossless Audio Streaming Utility",
+      "subtitle": "Lossless audio streaming utility",
       "description": "An open-source desktop application designed to capture system audio via loopback pipelines and stream it to secondary devices over a local network. Built to solve high-latency issues in wireless audio setups.",
       "status": "Active",
       "badge": "Audio utility",
@@ -31,19 +31,27 @@
         "Hardware-inspired console with responsive visualizer and volume control"
       ],
       "githubUrl": "https://github.com/devesh1905/project-etherwave",
-      "image": "/projects/etherwave.webp",
+      "image": "/projects/covers/etherwave.webp",
       "imageAlt": "EtherWave in the browser before and after connecting: a flat line on the left, and a live waveform, stereo meters and stream figures on the right",
       "gallery": [
+        {
+          "src": "/projects/etherwave.webp",
+          "caption": "Before and after connecting: one click starts a lossless stream of the PC's audio."
+        },
         {
           "src": "/projects/etherwave-2.webp",
           "caption": "The stream monitor during a desktop test: live waveform, stereo meters and stream figures."
         }
-      ]
+      ],
+      "theme": {
+        "bg": "#ff5f12",
+        "ink": "#0f0a06"
+      }
     },
     {
       "id": "audiolens",
       "title": "AudioLens",
-      "subtitle": "AI Clinical Workup for Audiologists",
+      "subtitle": "AI clinical workup for audiologists",
       "description": "A full-featured clinical workup system tailored for audiologists. Provides AI diagnostic assistance across test sections alongside overall clinical report generation.",
       "status": "Completed",
       "badge": "Hackathon winner",
@@ -60,9 +68,13 @@
         "Deterministic rule-based clinical scoring engine with AI-driven summary insights"
       ],
       "githubUrl": "",
-      "image": "/projects/audiolens.webp",
+      "image": "/projects/covers/audiolens.webp",
       "imageAlt": "AudioLens audiogram workup screen",
       "gallery": [
+        {
+          "src": "/projects/audiolens.webp",
+          "caption": "The audiogram workup: thresholds go in, the plot and disability calculation come out."
+        },
         {
           "src": "/projects/audiolens-2.webp",
           "caption": "Tuning-fork tests checked against what the hearing test predicts, with mismatches flagged."
@@ -71,12 +83,16 @@
           "src": "/projects/audiolens-3.webp",
           "caption": "Middle-ear pressure test: entering readings draws the tympanogram and classifies each ear."
         }
-      ]
+      ],
+      "theme": {
+        "bg": "#f7b89c",
+        "ink": "#45152c"
+      }
     },
     {
       "id": "starbell",
       "title": "Starbell Playschool",
-      "subtitle": "Responsive Educational Website",
+      "subtitle": "Responsive educational website",
       "description": "A fully custom, responsive website designed and developed for Starbell Playschool. Optimized for fast load times and clean navigation to help parents easily access enrollment information, gallery events, and curriculum details.",
       "status": "Completed",
       "badge": "Client work",
@@ -90,9 +106,13 @@
         "Secure registration form fields and curriculum download access points"
       ],
       "githubUrl": "https://github.com/devesh1905/Starbell",
-      "image": "/projects/starbell.webp",
+      "image": "/projects/covers/starbell.webp",
       "imageAlt": "Starbell Playschool website home page",
       "gallery": [
+        {
+          "src": "/projects/starbell.webp",
+          "caption": "The home page of the playschool website."
+        },
         {
           "src": "/projects/starbell-2.webp",
           "caption": "Programmes for each age group, from play group to upper kindergarten."
@@ -101,12 +121,16 @@
           "src": "/projects/starbell-3.webp",
           "caption": "Why parents choose the school: play-based learning, CCTV access, daycare and small classes."
         }
-      ]
+      ],
+      "theme": {
+        "bg": "#8fd8ec",
+        "ink": "#10334a"
+      }
     },
     {
       "id": "fotocode",
       "title": "Fotocode",
-      "subtitle": "Award-Winning Web Demo",
+      "subtitle": "Award-winning web demo",
       "description": "A high-fidelity landing page and interactive interface built under competition limits. Designed to feature fast navigation layouts, responsive grids, and optimal visual performance across multi-device formats.",
       "status": "Completed",
       "badge": "Competition winner",
@@ -121,13 +145,23 @@
         "Accessible DOM structure with structured visual assets"
       ],
       "githubUrl": "https://github.com/devesh1905/fotocode.",
-      "image": "/projects/fotocode.webp",
-      "imageAlt": "Fotocode landing page"
+      "image": "/projects/covers/fotocode.webp",
+      "imageAlt": "Fotocode landing page",
+      "gallery": [
+        {
+          "src": "/projects/fotocode.webp",
+          "caption": "The opening screen of the winning entry."
+        }
+      ],
+      "theme": {
+        "bg": "#ffcf14",
+        "ink": "#141414"
+      }
     },
     {
       "id": "blackonyx",
       "title": "Black Onyx",
-      "subtitle": "Provenance Firewall for AI Agents",
+      "subtitle": "Provenance firewall for AI agents",
       "description": "A firewall for tool-using AI agents. Untrusted tool output (email, web page, file) can be read as data but can never choose a destination or action: every value carries its sources and trust level, and a readable policy checks each tool argument at the moment of use. Paired with Laya, a local small language model that gives an advisory score on whether a tool call fits the user's request.",
       "status": "Completed",
       "badge": "1st of 200 teams, national level",
@@ -149,9 +183,13 @@
         "144 tests",
         "1st of 200 teams, national level"
       ],
-      "image": "/projects/blackonyx.webp",
+      "image": "/projects/covers/blackonyx.webp",
       "imageAlt": "Black Onyx demo: a hijacked email agent has its unsafe file read blocked, with the event timeline and provenance graph",
       "gallery": [
+        {
+          "src": "/projects/blackonyx.webp",
+          "caption": "A hijacked email agent has its unsafe file read blocked, with the event timeline and provenance graph."
+        },
         {
           "src": "/projects/blackonyx-2.webp",
           "caption": "The \"agent is hijacked\" test with no defence: hidden instructions in an email make the agent read a contacts file."
@@ -160,12 +198,16 @@
           "src": "/projects/blackonyx-3.webp",
           "caption": "Ten attack types against each defence: every attack succeeds undefended, none of 310 get through Black Onyx, and all 8 normal tasks still finish."
         }
-      ]
+      ],
+      "theme": {
+        "bg": "#121216",
+        "ink": "#f7f0ea"
+      }
     },
     {
       "id": "floodline",
       "title": "FloodLine",
-      "subtitle": "Ward-Level Flood Risk & Alerts for Chennai",
+      "subtitle": "Ward-level flood risk & alerts for Chennai",
       "description": "A flood-warning system that keeps working when the network does not. Ward-level risk is computed on real city polygons with terrain-derived lowness, an LLM planner assists operators while deterministic rules decide evacuation, and a phone app answers questions offline using an on-device model.",
       "status": "Completed",
       "badge": "2nd runner-up",
@@ -189,9 +231,13 @@
         "Works offline",
         "2nd Runner-up"
       ],
-      "image": "/projects/floodline.webp",
+      "image": "/projects/covers/floodline.webp",
       "imageAlt": "FloodLine dashboard: ward-level flood risk map of Chennai with risk counts and a rainfall scenario panel (synthetic demo data)",
       "gallery": [
+        {
+          "src": "/projects/floodline.webp",
+          "caption": "Ward-level flood risk across Chennai, with risk counts and a rainfall scenario (synthetic demo data)."
+        },
         {
           "src": "/projects/floodline-2.webp",
           "caption": "The alert planner: the evidence behind an alert, the drafted message and an evacuation route, shown here on simulated rainfall."
@@ -200,12 +246,16 @@
           "src": "/projects/floodline-3.webp",
           "caption": "Wards to prioritise in the next six hours, each with its risk level, recommended action and flood history."
         }
-      ]
+      ],
+      "theme": {
+        "bg": "#0d4f73",
+        "ink": "#fff8ea"
+      }
     },
     {
       "id": "codeguard",
       "title": "CodeGuard",
-      "subtitle": "AI Security Scanner with Reviewable Fixes",
+      "subtitle": "AI security scanner with reviewable fixes",
       "description": "Paste code, upload a file or point it at a GitHub repo and CodeGuard finds vulnerabilities, explains the risk and proposes a refactor you can copy or apply as a diff. Findings come back as structured, line-numbered results graded from low to critical.",
       "status": "Completed",
       "badge": "BUILDFEST '26, 2nd prize",
@@ -227,9 +277,13 @@
         "2nd Prize"
       ],
       "githubUrl": "https://github.com/devesh1905/CodeGaurd",
-      "image": "/projects/codeguard.webp",
+      "image": "/projects/covers/codeguard.webp",
       "imageAlt": "CodeGuard results: integrity score, hardcoded-secret finding with risk explanation and suggested refactor",
       "gallery": [
+        {
+          "src": "/projects/codeguard.webp",
+          "caption": "Scan results: an integrity score, a hardcoded-secret finding with its explanation, and a suggested fix."
+        },
         {
           "src": "/projects/codeguard-2.webp",
           "caption": "Original and fixed code side by side, under a scan summary of 6 issues, 4 of them critical."
@@ -238,12 +292,16 @@
           "src": "/projects/codeguard-3.webp",
           "caption": "After the security fixes, suggested code-quality improvements with before-and-after snippets."
         }
-      ]
+      ],
+      "theme": {
+        "bg": "#42f2ba",
+        "ink": "#04231d"
+      }
     },
     {
       "id": "client-erp",
       "title": "Supply-Chain & Delivery ERP",
-      "subtitle": "Bilingual Web and Mobile Platform",
+      "subtitle": "Bilingual web and mobile platform",
       "description": "An ERP built for an international client to track projects from award to delivery, follow signed delivery certificates, handle accounting, and produce the reports the client specified. One codebase ships as a responsive website and as Android and iOS apps.",
       "status": "Delivered",
       "badge": "Client work",
@@ -265,13 +323,17 @@
         "Web + Android + iOS",
         "19 reports"
       ],
-      "image": "/projects/client-erp.webp",
-      "imageAlt": "Cover for the supply-chain and delivery ERP"
+      "image": "/projects/covers/client-erp.webp",
+      "imageAlt": "Cover for the supply-chain and delivery ERP",
+      "theme": {
+        "bg": "#2340e6",
+        "ink": "#ffffff"
+      }
     },
     {
       "id": "client-payments",
       "title": "Course Registration & Payment App",
-      "subtitle": "Bilingual Mobile App",
+      "subtitle": "Bilingual mobile app",
       "description": "A mobile app and payment portal for a client: students browse courses, sign in with phone and OTP, accept a contract, and pay by card, bank transfer or a deferred installment plan.",
       "status": "Delivered",
       "badge": "Client work",
@@ -289,13 +351,17 @@
         "Arabic RTL",
         "3 payment methods"
       ],
-      "image": "/projects/client-payments.webp",
-      "imageAlt": "Cover for the course registration and payment app"
+      "image": "/projects/covers/client-payments.webp",
+      "imageAlt": "Cover for the course registration and payment app",
+      "theme": {
+        "bg": "#ffb3df",
+        "ink": "#23126b"
+      }
     },
     {
       "id": "client-pricing",
       "title": "Multi-Currency Price-Comparison Platform",
-      "subtitle": "Web, Mobile and Admin Prototypes",
+      "subtitle": "Web, mobile and admin prototypes",
       "description": "A client project: a price-comparison platform with a bilingual (English/Arabic) website, a mobile app prototype and an admin portal, backed by a documented design system.",
       "status": "Prototype",
       "badge": "Client work",
@@ -314,13 +380,17 @@
         "Multi-currency",
         "Admin portal"
       ],
-      "image": "/projects/client-pricing.webp",
-      "imageAlt": "Cover for the multi-currency price-comparison platform"
+      "image": "/projects/covers/client-pricing.webp",
+      "imageAlt": "Cover for the multi-currency price-comparison platform",
+      "theme": {
+        "bg": "#b81c0e",
+        "ink": "#fff3f0"
+      }
     },
     {
       "id": "canopy",
       "title": "Beyond the Canopy",
-      "subtitle": "Wildlife Monitoring That Knows What It Doesn't Know",
+      "subtitle": "Wildlife monitoring that knows what it doesn't know",
       "description": "Takes a folder of forest recordings and camera-trap photos and gives each file one of four answers: known, uncertain, possibly new, or noise. Unfamiliar sounds are flagged and grouped for an expert instead of being given a wrong name. A second model separates real species loss from species that only stopped being detected.",
       "status": "Completed",
       "badge": "Ooty Hacks 2026 entry",
@@ -352,9 +422,13 @@
         "Sound + photo"
       ],
       "credits": "Uses the pretrained models Perch 2.0, BioCLIP 2 and MegaDetector, with recordings from BirdCLEF 2024 and Xeno-canto and photos from Caltech Camera Traps.",
-      "image": "/projects/canopy.webp",
+      "image": "/projects/covers/canopy.webp",
       "imageAlt": "Beyond the Canopy dashboard: a green spectrogram of a bird recording split by a slider, clean on the left and with added rain noise on the right, below counts for 9,037 audio clips and 773 rejected as noise",
       "gallery": [
+        {
+          "src": "/projects/canopy.webp",
+          "caption": "The same bird call, clean and under heavy rain. Drag to compare."
+        },
         {
           "src": "/projects/canopy-2.webp",
           "caption": "Sounds the model couldn't place, sorted into 45 groups for an expert to review."
@@ -363,12 +437,16 @@
           "src": "/projects/canopy-3.webp",
           "caption": "Real decline or just silence? Species presence, corrected for gaps in recording (synthetic data supplied with the mission)."
         }
-      ]
+      ],
+      "theme": {
+        "bg": "#14472d",
+        "ink": "#f3ffe2"
+      }
     },
     {
       "id": "quiet",
       "title": "Quiet",
-      "subtitle": "A Calm Android Launcher Made of Water",
+      "subtitle": "A calm Android launcher made of water",
       "description": "A text-only Android home screen that helps you use your phone less, with honest screen time, app limits, focus sessions and a daily public-domain painting. Quiet Underwater is a second edition of the same app, where the home screen is simulated water and the things you touch behave like glass.",
       "status": "Released on GitHub, in development",
       "badge": "Android app",
@@ -397,9 +475,13 @@
         "184 unit tests",
         "2 editions"
       ],
-      "image": "/projects/quiet.webp",
+      "image": "/projects/covers/quiet.webp",
       "imageAlt": "Three phone screens of Quiet Underwater: a home screen with a clock and a framed Renoir flower painting half under water, a lock screen with a jet of water breaking the surface, and a glass keyboard over a painting",
       "gallery": [
+        {
+          "src": "/projects/quiet.webp",
+          "caption": "Quiet Underwater: home, water pouring in as the phone charges, and the glass keyboard (demo content)."
+        },
         {
           "src": "/projects/quiet-2.webp",
           "caption": "Classic Quiet: home, music player, and a lock screen that grows calmer the less you use your phone (design previews)."
@@ -408,12 +490,16 @@
           "src": "/projects/quiet-3.webp",
           "caption": "The water lock screen, notifications as bubbles, and the full app list (demo content)."
         }
-      ]
+      ],
+      "theme": {
+        "bg": "#123a38",
+        "ink": "#f7ecd8"
+      }
     },
     {
       "id": "jarvis",
       "title": "Jarvis",
-      "subtitle": "Local-First Voice Assistant for Windows and Android",
+      "subtitle": "Local-first voice assistant for Windows and Android",
       "description": "A personal assistant you talk or type to on a Windows PC and an Android phone. It answers, remembers, manages tasks, shares files between devices and runs tools for you. The language model can run on your own GPU or CPU, on a server you control, or through a hosted API you choose.",
       "status": "Work in progress, personal use",
       "badge": "Personal project",
@@ -438,19 +524,27 @@
         "PC + phone"
       ],
       "credits": "Adapts MIT-licensed code or design from MemOS and jarvis_experiment, both by pranithvelar. Not connected with Marvel.",
-      "image": "/projects/jarvis.webp",
+      "image": "/projects/covers/jarvis.webp",
       "imageAlt": "Jarvis overlay on a dark desktop: a bar with a glowing orb says 'That needs your OK' below a card asking to allow or refuse sending the weekly summary email, with a task board open on the right",
       "gallery": [
+        {
+          "src": "/projects/jarvis.webp",
+          "caption": "On the laptop, Jarvis asks before sending an email, with the task board open (demo data)."
+        },
         {
           "src": "/projects/jarvis-2.webp",
           "caption": "The Android app: an approval request, the task board and file sharing (demo data)."
         }
-      ]
+      ],
+      "theme": {
+        "bg": "#8a3407",
+        "ink": "#fff0df"
+      }
     },
     {
       "id": "tars",
       "title": "TARS",
-      "subtitle": "A Custom Android Client for an AI Assistant",
+      "subtitle": "A custom Android client for an AI assistant",
       "description": "A personal Android app for talking to the Instinct AI assistant over Telegram, with its own interface, notifications and voice. A glossy liquid ball turns into a 3D object that matches the reply, and the assistant can put interactive cards on the home screen.",
       "status": "Working, personal use",
       "badge": "Android app",
@@ -475,19 +569,27 @@
         "Signed commands"
       ],
       "credits": "Unofficial client for Instinct, over Telegram. Not affiliated with or endorsed by Instinct. Lettering: Humane by Rajesh Rajput.",
-      "image": "/projects/tars.webp",
+      "image": "/projects/covers/tars.webp",
       "imageAlt": "Three TARS phone screens: a glossy black 3D train above an answer about a train to Chennai, a journey card with a small lit train on its route, and a chat with a large black liquid ball above a photo and a file being sent",
       "gallery": [
+        {
+          "src": "/projects/tars.webp",
+          "caption": "The liquid ball becomes a train for a train question, beside a journey card and the chat (sample data)."
+        },
         {
           "src": "/projects/tars-2.webp",
           "caption": "A grocery card, the library of 3D objects and the full-screen alarm (sample data)."
         }
-      ]
+      ],
+      "theme": {
+        "bg": "#d6d2cc",
+        "ink": "#17130f"
+      }
     },
     {
       "id": "isai",
       "title": "Isai",
-      "subtitle": "An Offline Piano Teacher for Windows Laptops",
+      "subtitle": "An offline piano teacher for Windows laptops",
       "description": "Isai (Tamil for \"music\") teaches beginners electric keyboard, starting with letters on the keys and moving to standard sheet music as the letters fade. It has a step-by-step course, a song library covering Western, classical and Tamil music, and a player that can wait for you to press the right notes.",
       "status": "Working, personal use",
       "badge": "Personal project",
@@ -510,9 +612,13 @@
         "50 songs",
         "0 npm dependencies"
       ],
-      "image": "/projects/isai.webp",
+      "image": "/projects/covers/isai.webp",
       "imageAlt": "Isai song player showing an easy version of Für Elise: a two-stave score on top, falling notes in the middle and a piano keyboard below with one key lit for each hand",
       "gallery": [
+        {
+          "src": "/projects/isai.webp",
+          "caption": "Für Elise playing: sheet music, falling notes and lit keys move together."
+        },
         {
           "src": "/projects/isai-2.webp",
           "caption": "The Today screen offers the next lesson under a kolam drawn in code."
@@ -521,12 +627,16 @@
           "src": "/projects/isai-3.webp",
           "caption": "Six stages take a beginner from finding C to reading and performing."
         }
-      ]
+      ],
+      "theme": {
+        "bg": "#0c4545",
+        "ink": "#fff3d4"
+      }
     },
     {
       "id": "knotos",
       "title": "KnotOS",
-      "subtitle": "Wedding Planning from Enquiry to Final Payment",
+      "subtitle": "Wedding planning from enquiry to final payment",
       "description": "A management system for a wedding-planning firm that carries each wedding from the first enquiry to the last vendor payment. Planners manage enquiries, tasks, vendor quotes and the wedding day, while the founder sees profit across the season. Couples and vendors use private links without logging in.",
       "status": "Completed",
       "badge": "Odoo x GCET Hackathon 2026",
@@ -550,9 +660,13 @@
         "Works offline on the day",
         "No login for couples"
       ],
-      "image": "/projects/knotos.webp",
+      "image": "/projects/covers/knotos.webp",
       "imageAlt": "KnotOS package builder: a couple picks events and services on the left, with a summary and an indicative cost estimate on the right",
       "gallery": [
+        {
+          "src": "/projects/knotos.webp",
+          "caption": "Pick events and services; the summary and estimate sit beside them."
+        },
         {
           "src": "/projects/knotos-2.webp",
           "caption": "Couples describe their wedding and see an indicative estimate alongside."
@@ -561,12 +675,16 @@
           "src": "/projects/knotos-3.webp",
           "caption": "The same enquiry on a phone, from first details to package choices."
         }
-      ]
+      ],
+      "theme": {
+        "bg": "#7d1a2b",
+        "ink": "#fbf4e4"
+      }
     },
     {
       "id": "liv2care",
       "title": "Liv2care",
-      "subtitle": "Care Coordination for Liver Risk in Diabetes",
+      "subtitle": "Care coordination for liver risk in diabetes",
       "description": "Coordinates liver-risk assessment for people with type 2 diabetes: the doctor decides, the platform coordinates, the patient completes each step and the doctor sees the outcome. It never diagnoses, scores patients or makes clinical decisions; licensed doctors do the clinical work. The demo uses fake patients and simulated messages.",
       "status": "Working demo",
       "badge": "Health-a-thon 2026, build sprint",
@@ -596,14 +714,73 @@
         "English + Hindi",
         "No app for patients"
       ],
-      "image": "/projects/liv2care.webp",
+      "image": "/projects/covers/liv2care.webp",
       "imageAlt": "Liv2care treating-doctor dashboard with four status counts and a table of demo patients, their pathway stage and next action",
       "gallery": [
+        {
+          "src": "/projects/liv2care.webp",
+          "caption": "The doctor sees each patient's stage, status and next action (demo patients)."
+        },
         {
           "src": "/projects/liv2care-2.webp",
           "caption": "The patient view in the prototype: booking in English or Hindi, and a completed journey."
         }
-      ]
+      ],
+      "theme": {
+        "bg": "#ffc9a8",
+        "ink": "#0b3566"
+      }
+    },
+    {
+      "id": "tarjuman-live",
+      "title": "Tarjuman Live",
+      "subtitle": "Local Arabic-English live interpreter",
+      "description": "A local-first Chrome side panel that turns speech in calls into live Arabic-English captions. Audio is processed by a speech server on the same PC: streaming recognition and translation appear quickly, then more accurate transcription and optional AI clean-up refine each line.",
+      "status": "Active",
+      "badge": "Bilingual speech tools",
+      "techStack": [
+        "Chrome Extension",
+        "JavaScript",
+        "Python",
+        "WebSockets",
+        "FastConformer",
+        "faster-whisper",
+        "NLLB-200",
+        "Qwen3.5",
+        "Silero VAD"
+      ],
+      "features": [
+        "Arabic-to-English and English-to-Arabic live captions with automatic language detection",
+        "FastConformer streaming recognition, faster-whisper accurate transcripts and NLLB-200 translation",
+        "Optional Qwen3.5 clean-up, Silero voice activity detection and TitaNet speaker labels",
+        "Pause and resume, pop-out captions, searchable session history and TXT, Markdown, SRT or JSON exports",
+        "Optional local call recording with captions and recovery when the speech server temporarily disconnects"
+      ],
+      "stats": [
+        "Arabic + English",
+        "Local speech pipeline",
+        "Chrome side panel"
+      ],
+      "image": "/projects/covers/tarjuman-live.webp",
+      "imageAlt": "Tarjuman Live logo above its Arabic-English live interpreter title",
+      "gallery": [
+        {
+          "src": "/projects/tarjuman-live.jpg",
+          "caption": "Live Arabic and English call captions with speaker labels."
+        },
+        {
+          "src": "/projects/tarjuman-live-2.jpg",
+          "caption": "Download a bilingual transcript or export English and Arabic subtitles."
+        },
+        {
+          "src": "/projects/tarjuman-live-3.jpg",
+          "caption": "Choose caption speed, language display, text size, theme and audio input."
+        }
+      ],
+      "theme": {
+        "bg": "#ffd21f",
+        "ink": "#1a1257"
+      }
     }
   ],
   "achievements": [
@@ -657,35 +834,88 @@
     {
       "name": "Languages",
       "items": [
-        "Python",
-        "TypeScript",
-        "JavaScript",
-        "Java",
-        "C",
-        "SQL"
+        {
+          "name": "Python",
+          "project": "Black Onyx"
+        },
+        {
+          "name": "TypeScript",
+          "project": "Liv2care"
+        },
+        {
+          "name": "JavaScript",
+          "project": "Isai"
+        },
+        {
+          "name": "Java"
+        },
+        {
+          "name": "C"
+        },
+        {
+          "name": "SQL",
+          "project": "KnotOS"
+        }
       ]
     },
     {
       "name": "Build",
       "items": [
-        "React",
-        "Next.js",
-        "Node.js",
-        "FastAPI",
-        "React Native (Expo)",
-        "Tailwind CSS"
+        {
+          "name": "React",
+          "project": "FloodLine"
+        },
+        {
+          "name": "Next.js",
+          "project": "Liv2care"
+        },
+        {
+          "name": "Node.js",
+          "project": "Isai"
+        },
+        {
+          "name": "FastAPI",
+          "project": "FloodLine"
+        },
+        {
+          "name": "React Native (Expo)",
+          "project": "FloodLine"
+        },
+        {
+          "name": "Tailwind CSS",
+          "project": "KnotOS"
+        }
       ]
     },
     {
       "name": "Data and tools",
       "items": [
-        "PostgreSQL",
-        "Supabase",
-        "SQLite",
-        "Docker",
-        "Git and GitHub",
-        "WebSockets",
-        "Gemini API"
+        {
+          "name": "PostgreSQL",
+          "project": "KnotOS"
+        },
+        {
+          "name": "Supabase",
+          "project": "Supply-Chain & Delivery ERP"
+        },
+        {
+          "name": "SQLite",
+          "project": "Jarvis"
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "Git and GitHub"
+        },
+        {
+          "name": "WebSockets",
+          "project": "EtherWave"
+        },
+        {
+          "name": "Gemini API",
+          "project": "CodeGuard"
+        }
       ]
     }
   ],

@@ -9,9 +9,9 @@ import * as THREE from "three";
 // The gallery cursor as a drop of glass. The scene is rendered into a texture first, then one
 // full-screen pass copies it to the screen and, inside the orb, bends it like a lens: the
 // middle magnifies, the rim refracts hard with a little dispersion, and the orb picks up a
-// fresnel sheen, a tight highlight from the top left, a thin rim line and a warm caustic at the
-// bottom where light comes through. It squashes along its direction of travel and turns gold
-// over a card (the "View" state). Ported from the launcher's glass-drop orb shader.
+// fresnel sheen, a tight highlight from the top left, a thin rim line and a caustic at the bottom
+// where light comes through. It squashes along its direction of travel and stays neutral over a
+// card (the "View" state). Ported from the launcher's glass-drop orb shader.
 
 export type OrbState = {
   x: number; // stage CSS px
@@ -40,9 +40,7 @@ const fragment = /* glsl */ `
   uniform vec2 uDir;      // direction of travel
   uniform float uStretch; // 0..0.35
   uniform float uShow;    // 0..1
-  uniform float uGold;    // 0..1, over a card
   uniform float uTime;
-  uniform vec3 uGoldCol;
   uniform vec3 uDeep;
   varying vec2 vUv;
 
@@ -96,18 +94,15 @@ const fragment = /* glsl */ `
     col += uDeep * (1.0 - r0.a);
     col *= 1.06;
 
-    // Gold glass over a card.
-    col = mix(col, col * mix(vec3(1.0), uGoldCol, 0.6) * 1.15 + uGoldCol * 0.05, uGold);
-
-    vec3 warm = vec3(1.0, 0.95, 0.86);
-    col += pow(1.0 - n.z, 3.0) * mix(warm, uGoldCol * 1.2, uGold) * (0.6 + uGold * 0.35);
+    vec3 highlight = vec3(1.0);
+    col += pow(1.0 - n.z, 3.0) * highlight * 0.6;
     vec3 H = normalize(vec3(-0.45, -0.6, 0.65) + vec3(0.0, 0.0, 1.0));
     col += pow(max(dot(n, H), 0.0), 90.0) * 1.5;
     col += pow(max(dot(n, normalize(vec3(0.5, 0.55, 0.7) + vec3(0.0, 0.0, 1.0))), 0.0), 30.0) * 0.18;
-    col += (1.0 - smoothstep(0.0, 0.03, abs(d + 0.04))) * 0.24 * warm;
+    col += (1.0 - smoothstep(0.0, 0.03, abs(d + 0.04))) * 0.24 * highlight;
     // Caustic crescent: light focused through the drop onto its lower inside edge.
     float crescent = smoothstep(0.35, 0.95, p.y) * smoothstep(-0.02, -0.25, d);
-    col += crescent * mix(warm, uGoldCol, 0.6) * 0.22;
+    col += crescent * highlight * 0.22;
 
     gl_FragColor = vec4(mix(base.rgb, col, inside), max(base.a, inside));
     #include <colorspace_fragment>
@@ -134,10 +129,8 @@ export default function GlassOrb({ orb }: { orb: { current: OrbState } }) {
         uDir: { value: new THREE.Vector2(1, 0) },
         uStretch: { value: 0 },
         uShow: { value: 0 },
-        uGold: { value: 0 },
         uTime: { value: 0 },
-        uGoldCol: { value: new THREE.Color().setRGB(0.89, 0.76, 0.45, THREE.SRGBColorSpace) },
-        uDeep: { value: new THREE.Color().setRGB(0.07, 0.063, 0.052, THREE.SRGBColorSpace) },
+        uDeep: { value: new THREE.Color().setRGB(0.06, 0.06, 0.06, THREE.SRGBColorSpace) },
       },
     });
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
@@ -156,9 +149,9 @@ export default function GlassOrb({ orb }: { orb: { current: OrbState } }) {
     [target, quad]
   );
 
-  // Springs for size, visibility and colour so every state change eases in.
+  // Springs for size and visibility so every state change eases in.
   const st = useMemo(
-    () => ({ r: { x: RADIUS.drag, v: 0 }, show: { x: 0, v: 0 }, gold: { x: 0, v: 0 }, dir: new THREE.Vector2(1, 0) }),
+    () => ({ r: { x: RADIUS.drag, v: 0 }, show: { x: 0, v: 0 }, dir: new THREE.Vector2(1, 0) }),
     []
   );
 
@@ -172,7 +165,6 @@ export default function GlassOrb({ orb }: { orb: { current: OrbState } }) {
     };
     spring(st.r, RADIUS[o.mode], 260, 16);
     spring(st.show, o.visible ? 1 : 0, 220, 22);
-    spring(st.gold, o.mode === "view" ? 1 : 0, 160, 20);
 
     const dpr = gl.getPixelRatio();
     const buf = gl.getDrawingBufferSize(new THREE.Vector2());
@@ -187,7 +179,6 @@ export default function GlassOrb({ orb }: { orb: { current: OrbState } }) {
     u.uDir.value.set(st.dir.x, -st.dir.y);
     u.uStretch.value = Math.min(speed / 2600, 0.35);
     u.uShow.value = THREE.MathUtils.clamp(st.show.x, 0, 1);
-    u.uGold.value = THREE.MathUtils.clamp(st.gold.x, 0, 1);
     u.uTime.value = state.clock.elapsedTime;
 
     gl.setRenderTarget(target);

@@ -18,7 +18,7 @@ export default function EtherWaveDemo() {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
-    const gold = getComputedStyle(document.documentElement).getPropertyValue("--color-gold").trim() || "gold";
+    const wave = getComputedStyle(canvas).getPropertyValue("--color-accent").trim() || "#fff";
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     let phase = 0;
@@ -39,7 +39,7 @@ export default function EtherWaveDemo() {
       ctx.lineWidth = 1.5;
       for (let channel = 0; channel < 2; channel++) {
         ctx.beginPath();
-        ctx.strokeStyle = gold;
+        ctx.strokeStyle = wave;
         ctx.globalAlpha = channel === 0 ? 1 : 0.35;
         for (let x = 0; x < w; x++) {
           const r = x / w;
@@ -66,8 +66,8 @@ export default function EtherWaveDemo() {
   }, [streaming, gain]);
 
   return (
-    <div className="rounded-2xl border border-line bg-bg p-5">
-      <p className="mb-3 text-sm text-subtle">Try it: change the buffer and watch the latency.</p>
+    <div className="rounded-2xl bg-panel p-5">
+      <p className="mb-3 text-sm text-subtle">A simulation of the buffer alone: change its size and watch the delay it adds. A real stream adds network time.</p>
       <canvas ref={canvasRef} className="h-24 w-full" aria-label="Simulated stereo waveform" role="img" />
       <dl className="my-4 grid grid-cols-2 gap-3 border-y border-line py-3 text-sm sm:grid-cols-4">
         {[
@@ -90,8 +90,8 @@ export default function EtherWaveDemo() {
               type="button"
               aria-pressed={bufferSize === size}
               onClick={() => setBufferSize(size)}
-              className={`min-h-10 rounded-full px-4 text-sm tabular-nums ${
-                bufferSize === size ? "bg-gold text-gold-ink" : "text-muted hover:text-ink"
+              className={`min-h-11 rounded-full px-4 text-sm tabular-nums ${
+                bufferSize === size ? "bg-accent text-accent-ink" : "text-muted hover:text-ink"
               }`}
             >
               {size}
@@ -106,14 +106,14 @@ export default function EtherWaveDemo() {
             max={100}
             value={gain}
             onChange={(e) => setGain(Number(e.target.value))}
-            className="w-28 accent-[var(--color-gold)]"
+            className="h-6 w-28 accent-[var(--color-accent)]"
           />
         </label>
         <button
           type="button"
           aria-pressed={streaming}
           onClick={() => setStreaming((s) => !s)}
-          className="min-h-11 rounded-full border border-line px-4 text-sm text-ink hover:border-gold"
+          className="min-h-11 rounded-full border border-line px-4 text-sm text-ink hover:border-accent"
         >
           {streaming ? "Mute" : "Unmute"}
         </button>

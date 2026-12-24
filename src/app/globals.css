@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
-/* One accent (gold) on warm-tinted neutrals. Every colour on the site comes from here. */
+/* Deep water: green-black neutrals and foam. Colour comes from the project covers; a project
+   page swaps these roles for its own pair (see ProjectPanel). */
 @theme {
-  --color-bg: oklch(0.16 0.006 75);
-  --color-panel: oklch(0.195 0.007 75);
-  --color-raised: oklch(0.235 0.008 75);
-  --color-line: oklch(0.31 0.008 75);
-  --color-ink: oklch(0.95 0.008 85);
-  --color-muted: oklch(0.79 0.01 80);
-  --color-subtle: oklch(0.68 0.01 80);
-  --color-gold: oklch(0.82 0.11 85);
-  --color-gold-ink: oklch(0.2 0.02 80);
+  --color-air: #0b1111;
+  --color-shallow: #1c5a55;
+  --color-bg: #071617;
+  --color-panel: #0d2223;
+  --color-raised: #143031;
+  --color-line: #2b4b49;
+  --color-ink: #f2f4ea;
+  --color-muted: #bccdc6;
+  --color-subtle: #97aca5;
+  --color-accent: #f2f4ea;
+  --color-accent-ink: #071617;
 
   --font-serif: var(--font-serif), Georgia, serif;
   --font-sans: var(--font-sans), system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
 html,
@@ -43,13 +45,13 @@ p {
 }
 
 ::selection {
-  background: color-mix(in oklch, var(--color-gold) 35%, transparent);
+  background: color-mix(in oklch, var(--color-accent) 35%, transparent);
   color: var(--color-ink);
 }
 
 /* Visible keyboard focus everywhere; no fade-in so it never lags behind the caret. */
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -76,32 +78,68 @@ p {
   white-space: nowrap;
 }
 
-/* Headline: each word slides up from behind a clip. Padding keeps descenders unclipped. */
-.reveal-word {
-  display: inline-block;
-  overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-  vertical-align: top;
+/* First screen. Without WebGL the name simply stands in still, flat water. */
+.water {
+  background: linear-gradient(var(--color-air) 58%, var(--color-shallow) 58%, var(--color-bg) 92%);
 }
-.reveal-word > span {
-  display: inline-block;
-  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.water-name {
+  font-size: min(24.3vw, 62svh);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin-left: -0.03em;
 }
-@keyframes rise {
-  from {
-    transform: translateY(105%);
+.water-canvas {
+  opacity: 0;
+}
+.water[data-water="live"] {
+  background: var(--color-bg);
+}
+.water[data-water="live"] .water-canvas {
+  opacity: 1;
+}
+/* Still selectable and read aloud; the canvas draws the visible letters. */
+.water[data-water="live"] .water-name {
+  color: transparent;
+}
+@media (forced-colors: active) {
+  .water .water-canvas {
+    display: none;
+  }
+  .water[data-water="live"] .water-name {
+    color: CanvasText;
   }
 }
 
-.ticker-in {
-  animation: ticker 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.button-solid,
+.button-soft {
+  display: inline-flex;
+  min-height: 3rem;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0 1.5rem;
+  font-weight: 500;
+  transition: background-color 0.2s, transform 0.2s;
 }
-@keyframes ticker {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
+.button-solid {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+.button-soft {
+  background: color-mix(in oklab, var(--color-ink) 15%, transparent);
+  color: var(--color-ink);
+}
+.button-solid:hover {
+  background: color-mix(in oklab, var(--color-accent) 86%, var(--color-bg));
+}
+.button-soft:hover {
+  background: color-mix(in oklab, var(--color-ink) 24%, transparent);
+}
+.button-solid:active,
+.button-soft:active {
+  transform: scale(0.97);
 }
 
 ::-webkit-scrollbar {

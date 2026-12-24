@@ -17,6 +17,8 @@ export type Project = {
   stats?: string[];
   image?: string;
   imageAlt?: string;
+  // Ground and text colour of the project page, taken from the cover.
+  theme: { bg: string; ink: string };
   // Extra screens shown on the project page, under the description.
   gallery?: { src: string; caption: string }[];
 };
@@ -25,7 +27,7 @@ export type Achievement = (typeof data.achievements)[number];
 
 export const personal = data.personalInfo;
 export const achievements: Achievement[] = data.achievements;
-export const skillGroups: { name: string; items: string[] }[] = data.skillGroups;
+export const skillGroups: { name: string; items: { name: string; project?: string }[] }[] = data.skillGroups;
 export const now: string[] = data.now;
 
 const projects = data.projects as Project[];
@@ -36,6 +38,7 @@ const WORK_ORDER = [
   "quiet",
   "canopy",
   "floodline",
+  "tarjuman-live",
   "jarvis",
   "knotos",
   "client-erp",
@@ -55,6 +58,6 @@ export const works: Project[] = WORK_ORDER.map((id) => projects.find((p) => p.id
   (p): p is Project => Boolean(p)
 );
 
-export function projectById(id: string) {
-  return projects.find((p) => p.id === id);
+export function projectByTitle(title: string) {
+  return projects.find((p) => p.title === title);
 }

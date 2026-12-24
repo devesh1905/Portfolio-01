@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Project } from "@/lib/portfolio";
 
-// The project screenshot, or a typographic cover while an image is missing or fails to load.
+// The project cover, or a typographic cover while an image is missing or fails to load.
 export default function ProjectImage({ project, className = "" }: { project: Project; className?: string }) {
   const [failed, setFailed] = useState(!project.image);
 
@@ -12,7 +12,7 @@ export default function ProjectImage({ project, className = "" }: { project: Pro
       <div
         role="img"
         aria-label={project.imageAlt ?? project.title}
-        className={`flex aspect-[1.6] flex-col justify-end rounded-xl border border-line bg-raised p-5 ${className}`}
+        className={`flex aspect-[1.6] flex-col justify-end rounded-xl bg-raised p-5 ${className}`}
       >
         <span className="font-serif text-2xl text-ink">{project.title}</span>
         <span className="text-sm text-muted">{project.subtitle}</span>
@@ -27,7 +27,7 @@ export default function ProjectImage({ project, className = "" }: { project: Pro
       alt={project.imageAlt ?? project.title}
       loading="lazy"
       onError={() => setFailed(true)}
-      className={`aspect-[1.6] w-full rounded-xl border border-line object-cover object-top ${className}`}
+      className={`aspect-[1.6] w-full object-cover rounded-xl ${className}`}
     />
   );
 }

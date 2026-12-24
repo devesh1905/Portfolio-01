@@ -96,6 +96,7 @@ uniform sampler2D uImg;
 uniform vec4 uImgRect;    // x, y, w, h (CSS px)
 uniform vec2 uImgScale;   // object-fit: cover, position top
 uniform float uImgOn;
+uniform vec3 uTint;      // the project page's ground colour
 
 // cubic B-spline filtering from four bilinear taps: smooth curvature from a coarse grid
 vec4 cubicW(float v) {
@@ -178,13 +179,13 @@ void main() {
     col = vec4(img * m, m);
   }
 
-  // warm absorption: thin water is amber-clear, deep water goes to dark umber
+  // the water takes the colour of the page it brings; it darkens with depth
   float ta = uClar * under * (0.16 + 0.5 * (1.0 - exp(-depth / 340.0)));
   // a faint dark lip under the meniscus where the surface bends light away
   float lip = (depth - 4.0) / 3.0;
   ta += uClar * under * 0.22 * exp(-lip * lip);
   ta = min(ta, 0.82);
-  vec3 tint = vec3(0.16, 0.115, 0.06) * exp(-depth * vec3(0.0011, 0.0016, 0.0026));
+  vec3 tint = uTint * (0.35 + 0.65 * exp(-depth * 0.0018));
   col = vec4(tint * ta + col.rgb * (1.0 - ta), ta + col.a * (1.0 - ta));
 
   vec3 light = vec3(0.0);
@@ -195,11 +196,11 @@ void main() {
   float cs = max(1.0 / max(abs(det), 0.05) - 1.4, 0.0) * 0.16 + max(-lap * 40.0, 0.0);
   cs = cs * cs / (1.0 + 0.6 * cs);
   float cm = 0.14 + 0.86 * exp(-depth / 220.0);
-  light += vec3(1.0, 0.84, 0.56) * cs * cm * 0.06 * uClar * under;
+  light += (uTint * 0.45 + 0.55) * cs * cm * 0.06 * uClar * under;
   // volume scatter, so deep water still reads as a lit body
-  light += vec3(0.89, 0.70, 0.40) * 0.04 * exp(-depth / 520.0) * uClar * under;
+  light += uTint * 0.05 * exp(-depth / 520.0) * uClar * under;
   // lens lift just under the surface
-  light += vec3(1.0, 0.88, 0.66) * (exp(-depth / 9.0) * 0.16 + exp(-depth / 46.0) * 0.07) * under * uClar;
+  light += (uTint * 0.35 + 0.65) * (exp(-depth / 9.0) * 0.16 + exp(-depth / 46.0) * 0.07) * under * uClar;
   // glint
   vec3 n = normalize(vec3(-g * 3.2, 1.0));
   float sp = pow(max(dot(n, normalize(vec3(0.42, -0.62, 1.0))), 0.0), 300.0);
@@ -209,7 +210,7 @@ void main() {
   light += vec3(1.0, 0.94, 0.80) * men;
   // faint glow above the line
   float da = min(d, 0.0);
-  light += vec3(0.89, 0.76, 0.45) * (1.0 - under) * (exp(da / 7.0) * 0.12 + exp(da / 36.0) * 0.045);
+  light += (uTint * 0.6 + 0.3) * (1.0 - under) * (exp(da / 7.0) * 0.12 + exp(da / 36.0) * 0.045);
 
   gl_FragColor = vec4(col.rgb + light, clamp(col.a, 0.0, 1.0));
 }
@@ -221,6 +222,7 @@ attribute vec3 aK;    // kind (0 bubble, 1 drop), velocity (px/s)
 uniform vec2 uRes;
 uniform float uDpr;
 uniform float uMaxSize;
+uniform vec3 uTint;
 varying float vA;
 varying float vK;
 varying float vR;      // radius, CSS px
@@ -265,9 +267,9 @@ void main() {
     vec3 rgb = vec3(1.0, 0.92, 0.76) * (fres * 0.6 + spec * 1.0) * edge * vA;
     c = vec4(rgb, a * 0.4);
   } else {
-    // drop: a gold-tinted glass bead with a hot highlight and a lit rim
+    // drop: a glass bead in the water's colour with a hot highlight and a lit rim
     float a = (0.55 + fres * 0.45) * edge * vA;
-    vec3 body = vec3(0.89, 0.76, 0.45) * (0.45 + 0.55 * fres) * a;
+    vec3 body = uTint * (0.45 + 0.55 * fres) * a;
     vec3 rgb = body + vec3(1.0, 0.97, 0.9) * (spec * 1.4 + fres * 0.3) * edge * vA;
     // light focused through the bead onto its far side
     rgb += vec3(1.0, 0.86, 0.55) * pow(max(dot(n, normalize(vec3(0.45, 0.55, 1.0))), 0.0), 14.0) * 0.5 * edge * vA;
@@ -353,6 +355,8 @@ export type FloodOptions = {
   // The project hero, drawn refracted under the water while it is thick.
   image?: string | null;
   heroRect?: () => DOMRect | null;
+  // The page's ground colour (#rrggbb); the water is tinted with it.
+  tint?: string;
 };
 
 type Phase = "idle" | "open" | "clear" | "close";
@@ -363,6 +367,7 @@ export class Flood {
   private opts: FloodOptions;
   private g: GLState | null = null;
   private raf = 0;
+  private tint: number[];
   private last = 0;
   private acc = 0;
   private phase: Phase = "idle";
@@ -405,6 +410,7 @@ export class Flood {
     this.canvas = canvas;
     this.sheet = sheet;
     this.opts = opts;
+    this.tint = [1, 3, 5].map((i) => parseInt((opts.tint ?? "#0d2223").slice(i, i + 2), 16) / 255);
     if (opts.image) {
       const img = new Image();
       img.decoding = "async";
@@ -542,12 +548,12 @@ export class Flood {
     gl.bufferData(gl.ARRAY_BUFFER, this.pdata.byteLength, gl.DYNAMIC_DRAW);
     const names = [
       "uRes", "uDpr", "uLine", "uN", "uRange", "uRip", "uRipSize", "uRipTex", "uTime", "uClar",
-      "uImg", "uImgRect", "uImgScale", "uImgOn",
+      "uImg", "uImgRect", "uImgScale", "uImgOn", "uTint",
     ];
     const u: GLState["u"] = {};
     for (const n of names) u[n] = gl.getUniformLocation(water, n);
     const pu: GLState["pu"] = {};
-    for (const n of ["uRes", "uDpr", "uMaxSize"]) pu[n] = gl.getUniformLocation(points, n);
+    for (const n of ["uRes", "uDpr", "uMaxSize", "uTint"]) pu[n] = gl.getUniformLocation(points, n);
     const range = gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE) as Float32Array;
     this.g = {
       gl,
@@ -973,6 +979,7 @@ export class Flood {
     gl.uniform1i(g.u.uRip, 1);
     gl.uniform1i(g.u.uImg, 2);
     gl.uniform1f(g.u.uImgOn, imgOn);
+    gl.uniform3fv(g.u.uTint, this.tint);
     gl.uniform2f(g.u.uRes, W, H);
     gl.uniform1f(g.u.uDpr, this.canvas.width / W);
     gl.uniform1f(g.u.uN, N);
@@ -1008,6 +1015,7 @@ export class Flood {
       gl.uniform2f(g.pu.uRes, W, H);
       gl.uniform1f(g.pu.uDpr, dpr);
       gl.uniform1f(g.pu.uMaxSize, g.maxPoint);
+      gl.uniform3fv(g.pu.uTint, this.tint);
       gl.bindBuffer(gl.ARRAY_BUFFER, g.pbuf);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, pd.subarray(0, n * 7));
       gl.enableVertexAttribArray(g.aP);

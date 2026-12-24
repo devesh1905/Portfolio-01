@@ -1,5 +1,5 @@
 "use client";
-/* eslint-disable react-hooks/immutability, react-hooks/refs, react-hooks/preserve-manual-memoization --
+/* eslint-disable react-hooks/immutability, react-hooks/refs --
    a render loop mutates three.js uniforms, springs and refs every frame by design. */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -85,6 +85,7 @@ const fragmentShader = /* glsl */ `
   uniform sampler2D uTex;
   uniform float uHover;
   uniform float uAlpha;
+  uniform float uFocus; // 1 for the card in the middle
   uniform float uMirror;
   uniform vec2 uSize;
   uniform vec3 uLight;
@@ -122,7 +123,7 @@ const fragmentShader = /* glsl */ `
       texture2D(uTex, uv + off).r,
       texture2D(uTex, uv + off * 1.07).g,
       texture2D(uTex, uv + off * 1.15).b
-    ) * mix(0.86, 1.0, uHover) * vShade;
+    ) * mix(mix(0.36, 1.0, uFocus), 1.0, uHover) * vShade;
 
     vec3 V = vec3(0.0, 0.0, 1.0);
     vec3 warm = vec3(1.0, 0.94, 0.84);
@@ -156,7 +157,7 @@ function coverTexture(project: Project) {
   color("--color-muted", "#c4bfb6");
   ctx.font = `400 40px ${sans}`;
   ctx.fillText(project.subtitle, 76, 640, 1050);
-  color("--color-gold", "#e2bd6a");
+  color("--color-accent", "#e2bd6a");
   ctx.fillRect(76, 110, 72, 6);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -216,6 +217,7 @@ function Card({
           uHover: { value: 0 },
           uMirror: { value: 0 },
           uAlpha: { value: 1 },
+          uFocus: { value: 0 },
           uSize: { value: new THREE.Vector2(W, H) },
           uField: common.uField,
           uCursor: common.uCursor,
@@ -312,7 +314,6 @@ function Scene({
 }) {
   const group = useRef<THREE.Group>(null);
   const current = useRef({ x: shared.target.current, v: 0 });
-  const position = useMemo(() => ({ current: shared.target.current }), [shared]);
   const lastIndex = useRef(-1);
   const { camera, gl } = useThree();
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
@@ -328,8 +329,8 @@ function Scene({
   const sim = useMemo(() => ({ d: new Float32Array(FIELD), v: new Float32Array(FIELD) }), []);
   const cursor = useRef({ a: { x: 0, v: 0 }, y: { x: 0, v: 0 }, s: { x: 0, v: 0 } });
   const cam = useRef({ x: { x: 0, v: 0 }, y: { x: 0, v: 0 } });
-  const gold = useMemo(() => new THREE.Color().setRGB(0.89, 0.76, 0.45, THREE.SRGBColorSpace), []);
-  const deep = useMemo(() => new THREE.Color().setRGB(0.05, 0.045, 0.038, THREE.SRGBColorSpace), []);
+  const foam = useMemo(() => new THREE.Color().setRGB(0.62, 0.86, 0.79, THREE.SRGBColorSpace), []);
+  const deep = useMemo(() => new THREE.Color().setRGB(0.026, 0.085, 0.088, THREE.SRGBColorSpace), []);
   const floorHit = useMemo(() => new THREE.Vector2(), []);
 
   // Ray against the cylinder (vertices move in the shader, so mesh raycasting can't be used).
@@ -385,7 +386,6 @@ function Scene({
     const pos = current.current;
     const before = pos.x;
     spring(pos, shared.target.current, 60, 13, dt);
-    position.current = pos.x;
     const speed = (pos.x - before) / Math.max(dt, 1e-4); // arc units per second
 
     const hit = shared.pointer.current ? cast(shared.pointer.current) : null;
@@ -449,6 +449,7 @@ function Scene({
       const m = (child.children[0] as THREE.Mesh).material as THREE.ShaderMaterial;
       const s = i * SPACING - pos.x;
       m.uniforms.uS.value = s;
+      m.uniforms.uFocus.value = 1 - THREE.MathUtils.smoothstep(Math.abs(s), SPACING * 0.42, SPACING * 0.62);
       child.visible = Math.abs(s / R) < 1.2;
     });
 
@@ -461,7 +462,7 @@ function Scene({
 
   return (
     <>
-      <WaterFloor y={FLOOR_Y} offset={position} controls={shared.water} gold={gold} deep={deep} />
+      <WaterFloor y={FLOOR_Y} controls={shared.water} foam={foam} deep={deep} />
       <group ref={group}>
         {works.map((p, i) => (
           <Card key={p.id} project={p} index={i} shared={shared} common={common} />
@@ -492,7 +493,7 @@ export default function WorksGallery3D({
     pickRef: { current: null },
     rectRef: { current: null },
     hidden: { current: null },
-    water: { pointer: { current: null }, speed: { current: 0 }, dropAt: { current: null }, pour: { current: null } },
+    water: { pointer: { current: null }, speed: { current: 0 }, dropAt: { current: null } },
     orb: { current: { x: 0, y: 0, vx: 0, vy: 0, visible: false, mode: "drag" } },
   }).current;
   shared.hidden.current = openId;
@@ -568,24 +569,6 @@ export default function WorksGallery3D({
     return () => cancelAnimationFrame(raf);
   }, [shared]);
 
-  // The first time the gallery comes into view, gold pours into the pool.
-  const poured = useRef(false);
-  useEffect(() => {
-    if (!inView || poured.current) return;
-    let tries = 0;
-    const id = setInterval(() => {
-      const pour = shared.water.pour.current;
-      if (pour || ++tries > 20) {
-        clearInterval(id);
-        if (pour) {
-          poured.current = true;
-          pour();
-        }
-      }
-    }, 150);
-    return () => clearInterval(id);
-  }, [inView, shared]);
-
   const goTo = useCallback(
     (i: number) => {
       const el = wrapper.current;
@@ -625,7 +608,7 @@ export default function WorksGallery3D({
       const i = shared.pickRef.current?.(toNdc(e)) ?? -1;
       if (i >= 0) open(i);
       else if (shared.water.pointer.current) {
-        // A click on the water lets a gold drop fall there.
+        // A click on the water lets a drop fall there.
         const { x, y } = shared.water.pointer.current;
         shared.water.dropAt.current?.(x, y);
       }
@@ -639,7 +622,7 @@ export default function WorksGallery3D({
       <div className="sticky top-14 flex h-[calc(100vh-3.5rem)] flex-col">
         <div
           ref={stage}
-          className="relative min-h-0 flex-1 cursor-none touch-pan-y select-none"
+          className="relative min-h-0 flex-1 cursor-none touch-pan-y select-none [mask-image:linear-gradient(#000_80%,transparent)]"
           onPointerDown={(e) => {
             drag.current = { x: e.clientX, moved: 0 };
             setDragging(true);
@@ -660,7 +643,7 @@ export default function WorksGallery3D({
             className="pointer-events-none absolute left-0 top-0 z-10 opacity-0 transition-opacity duration-200"
           >
             <span
-              className="absolute -translate-x-1/2 -translate-y-1/2 font-mono text-[13px] font-medium text-ink [text-shadow:0_1px_8px_rgb(0_0_0/0.8)]"
+              className="absolute -translate-x-1/2 -translate-y-1/2 text-sm font-medium text-ink [text-shadow:0_1px_8px_rgb(0_0_0/0.8)]"
             >
               {hovering && !dragging ? "View" : "Drag"}
             </span>
@@ -678,26 +661,19 @@ export default function WorksGallery3D({
         </div>
 
         <div
-          className="mx-auto flex w-full max-w-6xl flex-wrap items-end justify-between gap-4 px-4 pb-8 pt-4 sm:px-8"
+          className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-6 px-4 pb-8 pt-2 sm:px-8"
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") goTo(index + 1);
             if (e.key === "ArrowLeft") goTo(index - 1);
           }}
         >
-          <div aria-live="polite">
-            <p className="font-mono text-[13px] text-subtle">
-              {index + 1} of {works.length}
-            </p>
-            <p className="font-serif text-3xl text-ink">{project.title}</p>
-            <p className="text-muted">{project.subtitle}</p>
-          </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => goTo(index - 1)}
               disabled={index === 0}
               aria-label="Previous project"
-              className="flex size-12 items-center justify-center rounded-full border border-line text-ink hover:border-gold disabled:opacity-40"
+              className="button-soft size-12 !p-0 disabled:opacity-40"
             >
               ←
             </button>
@@ -706,16 +682,24 @@ export default function WorksGallery3D({
               onClick={() => goTo(index + 1)}
               disabled={index === works.length - 1}
               aria-label="Next project"
-              className="flex size-12 items-center justify-center rounded-full border border-line text-ink hover:border-gold disabled:opacity-40"
+              className="button-soft size-12 !p-0 disabled:opacity-40"
             >
               →
             </button>
+          </div>
+          <div aria-live="polite" className="text-center">
+            <p className="font-serif text-5xl leading-none text-ink">{project.title}</p>
+            <p className="mt-2 text-lg text-muted">
+              {project.subtitle}. {index + 1} of {works.length}
+            </p>
+          </div>
+          <div className="flex justify-end">
             <button
               type="button"
               onClick={() => open(index)}
-              className="min-h-12 rounded-full bg-gold px-6 font-medium text-gold-ink hover:opacity-90"
+              className="button-solid"
             >
-              View {project.title}
+              Open {project.title}
             </button>
           </div>
         </div>

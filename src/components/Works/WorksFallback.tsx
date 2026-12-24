@@ -14,9 +14,10 @@ export default function WorksFallback({
   openId: string | null;
 }) {
   return (
-    <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
-      {works.map((p) => (
-        <li key={p.id} className="w-[86%] shrink-0 snap-start sm:w-auto">
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
+      {works.map((p, i) => (
+        // Phones: every fifth cover runs full width, so the wall has a rhythm.
+        <li key={p.id} className={i % 5 === 0 ? "col-span-2 sm:col-span-1" : ""}>
           <button
             type="button"
             onClick={(e) =>
@@ -24,18 +25,14 @@ export default function WorksFallback({
             }
             className="group flex w-full flex-col gap-2 rounded-2xl text-left"
           >
-            {/* Title sits on the image, as on a print; hidden with the image while it's open. */}
-            <span className={`relative block ${openId === p.id ? "invisible" : ""}`}>
-              <ProjectImage project={p} className="block transition-colors group-hover:border-gold" />
-              <span
-                className="pointer-events-none absolute inset-x-0 bottom-0 rounded-b-xl bg-gradient-to-t from-bg/90 via-bg/50 to-transparent px-4 pb-3 pt-12"
-                aria-hidden="true"
-              />
-              <span className="absolute bottom-3 left-4 right-4 font-serif text-3xl leading-none text-ink">
-                {p.title}
-              </span>
+            {/* Hidden while it's open on the project page, so it can come back here. */}
+            <span className={`block ${openId === p.id ? "invisible" : ""}`}>
+              <ProjectImage project={p} className="block" />
             </span>
-            <span className="block px-1 text-sm text-muted">{p.subtitle}</span>
+            <span className="px-1">
+              <span className="block font-serif text-2xl leading-tight text-ink sm:text-3xl">{p.title}</span>
+              <span className={`text-base text-muted ${i % 5 === 0 ? "block" : "hidden sm:block"}`}>{p.subtitle}</span>
+            </span>
           </button>
         </li>
       ))}

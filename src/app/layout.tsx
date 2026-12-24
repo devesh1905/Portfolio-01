@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 const serif = Instrument_Serif({
@@ -16,13 +16,6 @@ const sans = Geist({
   display: "swap",
 });
 
-// Only for real data: stats, dates, live read-outs.
-const mono = Geist_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : "http://localhost:3000";
@@ -34,7 +27,7 @@ export const metadata: Metadata = {
   keywords: ["Deveshwar S", "Full-Stack Developer", "AI Developer", "Black Onyx", "FloodLine", "Next.js", "FastAPI", "Chennai Developer"],
   openGraph: {
     title: "Deveshwar S | Full-Stack & AI Developer",
-    description: "I build full-stack products and AI tools, and test them until they hold up.",
+    description: "Full-stack and AI developer in Chennai. See the work.",
     images: [{ url: "/og.png", width: 1200, height: 630 }],
     type: "website",
   },
@@ -50,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${serif.variable} ${sans.variable} ${mono.variable} h-full scroll-smooth antialiased`}
+      className={`${serif.variable} ${sans.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full bg-bg text-ink">
         {children}

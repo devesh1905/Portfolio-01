@@ -81,22 +81,22 @@ export default function WorksSection() {
   }, []);
 
   return (
-    <section id="work" aria-labelledby="work-title" className="scroll-mt-14 border-t border-line pt-16 sm:pt-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <h2 id="work-title" className="font-serif text-4xl text-ink sm:text-5xl">
-          Selected work
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-14 pt-20 sm:pt-32">
+      <div className="px-4 sm:px-8">
+        <h2 id="work-title" className="font-serif text-6xl leading-none text-ink sm:text-8xl">
+          Work
         </h2>
-        <p className="mt-3 max-w-2xl text-muted">
+        <p className="mt-4 max-w-2xl text-xl text-muted">
           {use3D
             ? `Scroll or drag to move through ${works.length} projects. Select one for the full story.`
-            : `${works.length} projects from the last year. Select one for the full story.`}
+            : `${works.length} projects. Select one for the full story.`}
         </p>
       </div>
 
       {use3D ? (
         <WorksGallery3D works={works} onOpen={onOpen} openId={open?.project.id ?? null} />
       ) : (
-        <div className="mx-auto mt-8 max-w-6xl px-4 pb-6 sm:mt-10 sm:px-8 sm:pb-24">
+        <div className="mt-10 px-4 pb-6 sm:px-8 sm:pb-24">
           <WorksFallback works={works} onOpen={onOpen} openId={open?.project.id ?? null} />
         </div>
       )}
