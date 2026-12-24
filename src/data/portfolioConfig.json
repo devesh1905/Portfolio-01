@@ -613,10 +613,10 @@
         "Imports sheet music from a PDF, an image or MusicXML, then lets you fix the notes",
         "Piano sound is synthesised in code, and everything runs offline with no account"
       ],
-      "githubUrl": "",
+      "githubUrl": "https://github.com/devesh1905/isai",
       "stats": [
         "36 lessons",
-        "50 songs",
+        "48 songs",
         "0 npm dependencies"
       ],
       "image": "/projects/covers/isai.webp",
